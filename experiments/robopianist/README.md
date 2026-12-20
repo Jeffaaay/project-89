@@ -54,6 +54,8 @@ python experiments/robopianist/run.py --profile smoke
 
 这个命令不创建运行目录、不安装依赖、不启动训练。Windows 可以预览；实际执行限制为 Linux/WSL2 或 macOS，未验证原生 Windows。
 
+两个配置的随机种子默认都是 42。可用 `--seed 0` 等参数覆盖。上游训练入口调用 `np.random.seed`，种子须为 0 到 4294967295 之间的整数，含两端。预览和实际执行都在创建运行目录前检查此范围，越界时退出码为 2。
+
 ### 2. 准备独立环境和两个上游 checkout
 
 在已有可用的 Linux/WSL2 或 macOS 上，按[上游安装说明](https://github.com/google-research/robopianist/blob/0d9736c64eba5faafdf214ed7d38d648ffbd5c7f/README.md#installation)准备独立 Python 环境、MuJoCo、音频/视频系统依赖和 Shadow Hand 资产。以下命令只是后续操作说明，本次未执行：

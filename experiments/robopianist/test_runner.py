@@ -145,6 +145,33 @@ class EntryTests(unittest.TestCase):
         self.assertEqual(args["replay_capacity"], 1000000)
         self.assertEqual(args["seed"], 7)
 
+    def test_seed_boundaries_and_default_are_preserved(self):
+        for profile in ("smoke", "baseline"):
+            for seed, expected in ((None, 42), (0, 0), (4294967295, 4294967295)):
+                with self.subTest(profile=profile, seed=seed):
+                    _, args = runner.read_configuration(profile, seed=seed)
+                    self.assertEqual(args["seed"], expected)
+
+    def test_configuration_rejects_non_integer_seeds(self):
+        for seed in (True, 12.5, "42"):
+            with self.subTest(seed=seed), self.assertRaisesRegex(ValueError, "seed"):
+                runner.read_configuration("smoke", seed=seed)
+
+    def test_dry_run_rejects_out_of_range_seeds_before_preview(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for seed in ("-1", "4294967296"):
+                with self.subTest(seed=seed):
+                    result = subprocess.run(
+                        [sys.executable, str(ROOT / "run.py"), "--seed", seed,
+                         "--output-dir", "trial"],
+                        cwd=directory, capture_output=True, text=True,
+                    )
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn("seed", result.stderr)
+                    self.assertIn("4294967295", result.stderr)
+                    self.assertEqual(list(Path(directory).iterdir()), [])
+
     def test_unknown_upstream_is_rejected(self):
         with self.assertRaises(ValueError):
             runner.adapt_source("def main(): pass\n")
