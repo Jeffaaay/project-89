@@ -116,6 +116,8 @@ def read_configuration(profile, seed=None, midi=None):
     args.update(config["profiles"][profile])
     if seed is not None:
         args["seed"] = seed
+    if type(args["seed"]) is not int or not 0 <= args["seed"] < 2**32:
+        raise ValueError("seed must be an integer from 0 to 4294967295 for NumPy")
     args["midi_file"] = str(midi.resolve()) if midi else None
     for key in (
         "max_steps", "warmstart_steps", "batch_size", "replay_capacity",
@@ -165,7 +167,10 @@ def main():
     parser.add_argument("--allow-cpu", action="store_true")
     parser.add_argument("--execute", action="store_true")
     cli = parser.parse_args()
-    config, arguments = read_configuration(cli.profile, cli.seed, cli.midi)
+    try:
+        config, arguments = read_configuration(cli.profile, cli.seed, cli.midi)
+    except ValueError as error:
+        parser.error(str(error))
     summary = {
         "mode": "execute" if cli.execute else "dry-run",
         "profile": cli.profile,
