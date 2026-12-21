@@ -1,0 +1,56 @@
+import unittest
+
+from pin_clearance import measure
+
+
+def part(*segments, center=(0, 0)):
+    return {"center_mm": center, "segments_mm": list(segments)}
+
+
+class PinClearanceTests(unittest.TestCase):
+    def setUp(self):
+        self.pin = part([0.2, 0, 0, 0.8, 0, 0.4])
+
+    def test_interior_projection_and_independent_centers(self):
+        pin = part([0.2, 13, 24, 10, 20, 0.4], center=(10, 20))
+        bore = part([0.3, -5, 8, 1, 8, 0.6], center=(-2, 2))
+        result = measure(pin, bore)
+        self.assertAlmostEqual(result["pin_radius_mm"], 5.2)
+        self.assertAlmostEqual(result["bore_radius_mm"], 5.7)
+        self.assertAlmostEqual(result["radial_clearance_mm"], 0.5)
+
+    def test_endpoint_projection_in_both_directions(self):
+        for a, b in ((1, 4), (4, 1)):
+            with self.subTest(a=a):
+                bore = part([0.2, a, 0, b, 0, 0.2])
+                self.assertAlmostEqual(measure(self.pin, bore)["radial_clearance_mm"], -0.1)
+
+    def test_worst_layers_need_not_coincide(self):
+        pin = part([0.1, 0, 0, 0.8, 0, 0.2], [0.2, 0, 0, 0.8, 0, 0.6])
+        bore = part([0.1, -2, 1.2, 2, 1.2, 0.4], [0.2, -2, 1.5, 2, 1.5, 0.2])
+        result = measure(pin, bore)
+        self.assertEqual((result["pin_z_mm"], result["bore_z_mm"]), (0.2, 0.1))
+        self.assertAlmostEqual(result["radial_clearance_mm"], -0.1)
+
+    def test_center_covered_by_extrusion(self):
+        result = measure(self.pin, part([0.1, -2, 0, 2, 0, 0.4]))
+        self.assertEqual(result["bore_radius_mm"], 0)
+        self.assertEqual(result["radial_clearance_mm"], -1)
+
+    def test_point_bead_and_exact_contact(self):
+        bore = part([0.3, 0, 1.25, 0, 1.25, 0.5])
+        self.assertEqual(measure(self.pin, bore)["radial_clearance_mm"], 0)
+
+    def test_invalid_geometry_cannot_produce_a_clearance(self):
+        for invalid in (None, part(), part([1, 2]), part([1, 0, 1, 0, 2, 0]),
+                        part([1, 0, 1, 0, 2, -1]), part([1, 0, 1, 0, float("nan"), 1]),
+                        part([1, 0, 1, 0, 2, 1], center=(0, True))):
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(ValueError):
+                    measure(invalid, self.pin)
+                with self.assertRaises(ValueError):
+                    measure(self.pin, invalid)
+
+
+if __name__ == "__main__":
+    unittest.main()
