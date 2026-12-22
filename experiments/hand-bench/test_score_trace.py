@@ -3,13 +3,60 @@ import unittest
 
 import numpy as np
 
-from score_trace import score, score_trace
+from score_trace import score, score_sequence, score_trace
 
 
 def grade(signal, targets, **kwargs):
     stroke = np.zeros((len(signal), 88))
     stroke[:, 31] = signal
     return score(stroke, 52, targets, np.ones(len(signal), dtype=bool), **kwargs)
+
+
+class SequenceScoring(unittest.TestCase):
+    def test_half_millisecond_window_and_return_to_first_key(self):
+        depths = [[.9, 0, 0], [.2, 0, 0], [.19, 0, 1],
+                  [0, 0, 0], [1, 0, 0], [0, 0, 0]]
+        result = score_sequence(depths, [58, 60, 58], first_key=58, step_us=500)
+        self.assertTrue(result["sequence_ok"])
+        self.assertEqual(result["events_us"],
+                         [[500, 58, 1500], [1500, 60, 2000], [2500, 58, 3000]])
+
+    def test_missing_extra_wrong_order_and_silence(self):
+        depths = [[1, 0], [0, 0], [0, 1], [0, 0]]
+        for expected in ([21], [21, 22, 21], [22, 21]):
+            with self.subTest(expected=expected):
+                result = score_sequence(depths, expected, first_key=21, step_us=1000)
+                self.assertFalse(result["sequence_ok"])
+        silent = score_sequence([[0]], [108], first_key=108, step_us=1000)
+        self.assertFalse(silent["sequence_ok"])
+
+    def test_simultaneous_onsets_cannot_match_by_sort_order(self):
+        result = score_sequence([[1, 1], [0, 0]], [107, 108], first_key=107, step_us=250)
+        self.assertFalse(result["sequence_ok"])
+        self.assertEqual(result["events_us"], [[250, 107, 500], [250, 108, 500]])
+
+    def test_legato_preserves_onset_order_when_releases_are_reversed(self):
+        depths = [[0, 1], [1, 1], [0, 1], [0, 0]]
+        result = score_sequence(depths, [61, 60], first_key=60, step_us=250)
+        self.assertTrue(result["sequence_ok"])
+        self.assertEqual(result["events_us"], [[250, 61, 1000], [500, 60, 750]])
+
+    def test_held_note_remains_visible(self):
+        result = score_sequence([[1], [.2]], [60], first_key=60, step_us=500)
+        self.assertFalse(result["sequence_ok"])
+        self.assertEqual(result["events_us"], [[500, 60, None]])
+        self.assertEqual(result["held"], 1)
+
+    def test_invalid_window_period_or_target(self):
+        for data, target, first, step in (
+            ([], [60], 60, 500), ([[]], [60], 60, 500), ([[np.nan]], [60], 60, 500),
+            ([[1]], [20], 20, 500), ([[0, 1]], [108], 108, 500),
+            ([[1]], [61], 60, 500), ([[1]], [], 60, 500), ([[1]], [60.5], 60, 500),
+            ([[1]], [60], 60, 0), ([[1]], [60], 60, 0.5), ([[1]], [60], 60, True),
+        ):
+            with self.subTest(data=data, target=target, first=first, step=step):
+                with self.assertRaises(ValueError):
+                    score_sequence(data, target, first_key=first, step_us=step)
 
 
 class FixedKeyScoring(unittest.TestCase):
