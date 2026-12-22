@@ -1,4 +1,4 @@
-"""Rescore a fixed-key, 1 kHz piano trace without a simulator."""
+"""Check repeated notes or a pitch sequence from an offline piano trace."""
 
 import argparse
 import json
@@ -6,14 +6,16 @@ import json
 import numpy as np
 
 
-def _events(stroke):
-    # Each key latches independently. Sample zero is the end of millisecond one.
+def _events(stroke, first_key):
+    """Return one-based sample numbers. Each key latches independently."""
+    if stroke.dtype.kind not in "iuf" or not np.isfinite(stroke).all():
+        raise ValueError("expected finite real key depths")
     events = []
     for column in np.flatnonzero((stroke >= 0.9).any(axis=0)):
         active = None
         for tick, depth in enumerate(stroke[:, column], start=1):
             if active is None and depth >= 0.9:
-                active = [tick, int(column) + 21, None]
+                active = [tick, int(column) + first_key, None]
                 events.append(active)
             elif active is not None and depth < 0.2:
                 active[2] = tick
@@ -21,13 +23,38 @@ def _events(stroke):
     return sorted(events)
 
 
+def score_sequence(strokes, expected, *, first_key, step_us):
+    """Check pitch order and releases without assuming a target tempo."""
+    strokes = np.asarray(strokes)
+    if strokes.ndim != 2 or not strokes.size:
+        raise ValueError("strokes must be a nonempty samples-by-keys matrix")
+    if not isinstance(first_key, (int, np.integer)) or not 21 <= first_key <= 108:
+        raise ValueError("first_key must be a MIDI key from 21 to 108")
+    first_key = int(first_key)
+    last_key = first_key + strokes.shape[1] - 1
+    if last_key > 108:
+        raise ValueError("recorded keys extend past MIDI 108")
+    expected = np.asarray(expected)
+    if (expected.ndim != 1 or not expected.size or expected.dtype.kind not in "iu"
+            or np.any(expected < first_key) or np.any(expected > last_key)):
+        raise ValueError("expected a nonempty sequence of MIDI keys in the recorded range")
+    if isinstance(step_us, bool) or not isinstance(step_us, (int, np.integer)) or step_us <= 0:
+        raise ValueError("step_us must be a positive integer")
+    step_us = int(step_us)
+    events = [[on * step_us, midi, None if off is None else off * step_us]
+              for on, midi, off in _events(strokes, first_key)]
+    pitches = [midi for _, midi, _ in events]
+    held = sum(off is None for _, _, off in events)
+    distinct = all(a[0] < b[0] for a, b in zip(events, events[1:]))
+    return dict(events_us=events, held=held,
+                sequence_ok=distinct and not held and pitches == expected.tolist())
+
+
 def score(stroke, key, targets, tip_contact, unexpected_count=None):
     """Score one repeated MIDI key. Other contacts require a separate observation."""
     stroke, targets, tip_contact = map(np.asarray, (stroke, targets, tip_contact))
     if stroke.ndim != 2 or stroke.shape[1] != 88 or not len(stroke):
         raise ValueError("stroke must have shape (milliseconds, 88)")
-    if stroke.dtype.kind not in "iuf" or not np.isfinite(stroke).all():
-        raise ValueError("expected finite real key depths")
     if not isinstance(key, (int, np.integer)) or not 21 <= key <= 108:
         raise ValueError("expected a MIDI key from 21 to 108")
     if tip_contact.shape != (len(stroke),) or tip_contact.dtype.kind != "b":
@@ -40,7 +67,7 @@ def score(stroke, key, targets, tip_contact, unexpected_count=None):
     if unexpected_count is not None and (type(unexpected_count) is not int or unexpected_count < 0):
         raise ValueError("unexpected_count must be a nonnegative integer")
 
-    events = _events(stroke)
+    events = _events(stroke, 21)
     expected = iter(targets.tolist())
     target = next(expected)
     onset_errors, release_errors = [], []
@@ -82,8 +109,25 @@ def score_trace(path, key, unexpected_count=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trace", help="NPZ with stroke, targets and tip_contact")
-    parser.add_argument("--key", type=int, required=True, help="target MIDI pitch")
+    parser.add_argument("trace", help="NPZ with fixed-key data or a strokes matrix")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--key", type=int, help="target MIDI pitch at 1 kHz")
+    mode.add_argument("--sequence", type=int, nargs="+", help="ordered target MIDI pitches")
+    parser.add_argument("--first-key", type=int, help="MIDI pitch of the first strokes column")
+    parser.add_argument("--step-us", type=int, help="sampling period in microseconds")
     parser.add_argument("--unexpected-count", type=int, help="independently recorded other contacts")
     args = parser.parse_args()
-    print(json.dumps(score_trace(args.trace, args.key, args.unexpected_count)))
+    try:
+        if args.sequence is not None:
+            if args.first_key is None or args.step_us is None or args.unexpected_count is not None:
+                parser.error("--sequence requires --first-key and --step-us and excludes --unexpected-count")
+            with np.load(args.trace, allow_pickle=False) as trace:
+                result = score_sequence(trace["strokes"], args.sequence,
+                                        first_key=args.first_key, step_us=args.step_us)
+        else:
+            if args.first_key is not None or args.step_us is not None:
+                parser.error("--first-key and --step-us require --sequence")
+            result = score_trace(args.trace, args.key, args.unexpected_count)
+    except (KeyError, OSError, ValueError) as error:
+        parser.error(str(error))
+    print(json.dumps(result))
