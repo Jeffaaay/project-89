@@ -1,8 +1,14 @@
+from contextlib import redirect_stdout
+import io
+import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
-from height_probe import detect_contacts, height_offset_mm
+from height_probe import detect_contacts, height_offset_mm, main
 
 
 class HeightOffsetTests(unittest.TestCase):
@@ -29,6 +35,63 @@ class HeightOffsetTests(unittest.TestCase):
 
 
 class ContactTests(unittest.TestCase):
+    def test_cli_reports_when_onsets_can_be_confirmed(self):
+        errors = np.zeros((220, 3, 3))
+        errors[172, :, 0] = 0.42
+        heights = np.zeros((220, 3))
+        for i, start in enumerate((180, 190, 200)):
+            errors[start:, i, 0] = 0.07
+            heights[start:, i] = (1.10, 1.12, 1.08)[i]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "probe.npz"
+            np.savez(path, error_deg=errors, height_mm=heights)
+            argv = ["height_probe", "--reference-mm", "0.10", "0.12", "0.08",
+                    "--trace", str(path), "--confirm-ms", "8"]
+            with patch("sys.argv", argv), redirect_stdout(io.StringIO()) as output:
+                main()
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["detected_ms"], [185, 195, 205])
+        self.assertEqual(result["confirmed_ms"], [192, 202, 212])
+        self.assertEqual(result["offset_mm"], 1.0)
+
+    def test_common_spike_cannot_confirm_eight_consecutive_windows(self):
+        errors = np.zeros((240, 3, 3))
+        heights = np.full((240, 3), -1.2)
+        errors[180, :, 0] = 0.42
+        errors[200:, :, 0] = 0.07
+        heights[200:] = 0.4
+        self.assertEqual(detect_contacts(errors, heights)[0], [180] * 3)
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            detect_contacts(errors[:200], heights[:200], confirm_ms=8)
+        times, readings = detect_contacts(errors, heights, confirm_ms=8)
+        self.assertEqual(times, [205] * 3)
+        self.assertEqual(height_offset_mm([0] * 3, readings), 0.4)
+
+    def test_confirm_each_finger_separately_and_keep_its_onset_height(self):
+        errors = np.zeros((230, 3, 3))
+        heights = np.full((230, 3), -1.0)
+        for finger, start in enumerate([164, 184, 204]):
+            errors[start:start + 10, finger, 0] = 0.06
+            heights[start + 6, finger] = finger / 10
+        times, readings = detect_contacts(errors, heights, confirm_ms=4)
+        self.assertEqual(times, [170, 190, 210])
+        self.assertEqual(readings, [0, 0.1, 0.2])
+
+    def test_confirmation_must_finish_in_search_interval(self):
+        errors = np.zeros((1110, 3, 3))
+        errors[1091:, :, 0] = 0.06
+        heights = np.zeros((1110, 3))
+        self.assertEqual(detect_contacts(errors, heights, confirm_ms=4)[0], [1097] * 3)
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            detect_contacts(errors, heights, confirm_ms=5)
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            detect_contacts(errors[:171], heights[:171], confirm_ms=2)
+
+    def test_confirmation_length_must_be_a_positive_integer_within_search(self):
+        for length in (0, -1, 1.5, True, 932):
+            with self.subTest(length=length), self.assertRaisesRegex(ValueError, "confirm_ms"):
+                detect_contacts(np.zeros((200, 3, 3)), np.zeros((200, 3)), confirm_ms=length)
+
     def test_independent_contacts_and_signed_joint_errors(self):
         errors = np.zeros((210, 3, 3))
         errors[:, :, 0] = [0.25, 0.5, 0.75]
