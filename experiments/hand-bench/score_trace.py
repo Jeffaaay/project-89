@@ -23,7 +23,21 @@ def _events(stroke, first_key):
     return sorted(events)
 
 
-def score_sequence(strokes, expected, *, first_key, step_us):
+def _clipping_metrics(flags, samples, step_us):
+    if flags is None:
+        return {}
+    flags = np.asarray(flags)
+    if flags.ndim != 2 or len(flags) != samples or not flags.shape[1] or flags.dtype.kind != "b":
+        raise ValueError("torque_clipped must be a boolean samples-by-axes matrix aligned with strokes")
+    counts = np.count_nonzero(flags, axis=0)
+    return {"torque_clipping": {
+        "duration_us": samples * step_us,
+        "any_axis_us": int(np.count_nonzero(flags.any(axis=1))) * step_us,
+        "per_axis_us": [int(count) * step_us for count in counts],
+    }}
+
+
+def score_sequence(strokes, expected, *, first_key, step_us, torque_clipped=None):
     """Check pitch order and releases without assuming a target tempo."""
     strokes = np.asarray(strokes)
     if strokes.ndim != 2 or not strokes.size:
@@ -47,10 +61,11 @@ def score_sequence(strokes, expected, *, first_key, step_us):
     held = sum(off is None for _, _, off in events)
     distinct = all(a[0] < b[0] for a, b in zip(events, events[1:]))
     return dict(events_us=events, held=held,
-                sequence_ok=distinct and not held and pitches == expected.tolist())
+                sequence_ok=distinct and not held and pitches == expected.tolist(),
+                **_clipping_metrics(torque_clipped, len(strokes), step_us))
 
 
-def score(stroke, key, targets, tip_contact, unexpected_count=None):
+def score(stroke, key, targets, tip_contact, unexpected_count=None, *, torque_clipped=None):
     """Score one repeated MIDI key. Other contacts require a separate observation."""
     stroke, targets, tip_contact = map(np.asarray, (stroke, targets, tip_contact))
     if stroke.ndim != 2 or stroke.shape[1] != 88 or not len(stroke):
@@ -99,12 +114,14 @@ def score(stroke, key, targets, tip_contact, unexpected_count=None):
     contact_ok = None if unexpected_count is None else verified == len(targets) and unexpected_count == 0
     return dict(matched=matched, missing=missing, extra=extra, held=held, events=events,
                 max_on_ms=max_on, max_off_ms=max_off, tip_verified=verified,
-                notes_ok=notes_ok, contact_ok=contact_ok)
+                notes_ok=notes_ok, contact_ok=contact_ok,
+                **_clipping_metrics(torque_clipped, len(stroke), 1000))
 
 
 def score_trace(path, key, unexpected_count=None):
     with np.load(path, allow_pickle=False) as trace:
-        return score(trace["stroke"], key, trace["targets"], trace["tip_contact"], unexpected_count)
+        return score(trace["stroke"], key, trace["targets"], trace["tip_contact"], unexpected_count,
+                     torque_clipped=trace.get("torque_clipped"))
 
 
 if __name__ == "__main__":
@@ -123,7 +140,8 @@ if __name__ == "__main__":
                 parser.error("--sequence requires --first-key and --step-us and excludes --unexpected-count")
             with np.load(args.trace, allow_pickle=False) as trace:
                 result = score_sequence(trace["strokes"], args.sequence,
-                                        first_key=args.first_key, step_us=args.step_us)
+                                        first_key=args.first_key, step_us=args.step_us,
+                                        torque_clipped=trace.get("torque_clipped"))
         else:
             if args.first_key is not None or args.step_us is not None:
                 parser.error("--first-key and --step-us require --sequence")
