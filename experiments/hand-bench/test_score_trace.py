@@ -12,6 +12,43 @@ def grade(signal, targets, **kwargs):
     return score(stroke, 52, targets, np.ones(len(signal), dtype=bool), **kwargs)
 
 
+class TorqueClipping(unittest.TestCase):
+    def test_overlapping_axes_count_once_without_changing_note_or_contact_scores(self):
+        flags = np.array([[True, False], [True, True], [False, True], [False, False]])
+        baseline = grade([1, 0, 1, 0], [(1, 2), (3, 4)], unexpected_count=0)
+        self.assertNotIn("torque_clipping", baseline)
+        result = grade([1, 0, 1, 0], [(1, 2), (3, 4)], unexpected_count=0,
+                       torque_clipped=flags)
+        self.assertEqual(result.pop("torque_clipping"), {
+            "duration_us": 4000, "any_axis_us": 3000, "per_axis_us": [2000, 2000]})
+        self.assertEqual(result, baseline)
+
+    def test_archive_distinguishes_zero_clipping_from_missing_data(self):
+        archive = io.BytesIO()
+        np.savez(archive, stroke=np.zeros((2, 88)), targets=[[1, 2]],
+                 tip_contact=[False, False], torque_clipped=np.zeros((2, 1), dtype=bool))
+        archive.seek(0)
+        result = score_trace(archive, 52)
+        self.assertFalse(result["notes_ok"])
+        self.assertIsNone(result["contact_ok"])
+        self.assertEqual(result["torque_clipping"], {
+            "duration_us": 2000, "any_axis_us": 0, "per_axis_us": [0]})
+
+    def test_sequence_uses_sample_period_and_includes_final_frame(self):
+        flags = [[False, False, False], [True, False, True], [False, False, True]]
+        result = score_sequence([[1], [0], [0]], [60], first_key=60, step_us=250,
+                                torque_clipped=flags)
+        self.assertTrue(result["sequence_ok"])
+        self.assertEqual(result["torque_clipping"], {
+            "duration_us": 750, "any_axis_us": 500, "per_axis_us": [250, 0, 500]})
+
+    def test_flags_require_one_boolean_row_per_sample_and_at_least_one_axis(self):
+        for flags in ([True, False], [[True]], [[], []], [[1], [0]],
+                      [[0.0], [np.nan]], np.ones((2, 1, 1), dtype=bool)):
+            with self.subTest(flags=flags), self.assertRaisesRegex(ValueError, "torque_clipped"):
+                grade([1, 0], [(1, 2)], torque_clipped=flags)
+
+
 class SequenceScoring(unittest.TestCase):
     def test_half_millisecond_window_and_return_to_first_key(self):
         depths = [[.9, 0, 0], [.2, 0, 0], [.19, 0, 1],
