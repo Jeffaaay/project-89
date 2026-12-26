@@ -35,6 +35,34 @@ class HeightOffsetTests(unittest.TestCase):
 
 
 class ContactTests(unittest.TestCase):
+    def test_trace_preserves_inclusive_spread_and_matches_direct_readings(self):
+        errors = np.zeros((200, 3, 3))
+        errors[170:, :, 0] = 0.1
+        zero = [0, 0, 0]
+        for dtype in (np.float16, np.float32, np.float64):
+            with self.subTest(dtype=dtype):
+                values = np.array([0.05, 0.2, 0.4], dtype=dtype)
+                _, readings = detect_contacts(errors, np.tile(values, (200, 1)), confirm_ms=8)
+                self.assertEqual(height_offset_mm(zero, readings), height_offset_mm(zero, values))
+                self.assertEqual(json.loads(json.dumps(readings)), [0.05, 0.2, 0.4])
+                values[2] = np.nextafter(values[2], dtype(1))
+                _, readings = detect_contacts(errors, np.tile(values, (200, 1)))
+                with self.assertRaisesRegex(ValueError, "spread"):
+                    height_offset_mm(zero, readings)
+
+    def test_trace_rejects_both_range_endpoints_but_allows_adjacent_values(self):
+        errors = np.zeros((200, 3, 3))
+        errors[170:, :, 0] = 0.1
+        for dtype in (np.float16, np.float32, np.float64):
+            for limit in (dtype(-2.8), dtype(2.8)):
+                with self.subTest(dtype=dtype, limit=limit):
+                    _, readings = detect_contacts(errors, np.full((200, 3), limit))
+                    with self.assertRaisesRegex(ValueError, "open interval"):
+                        height_offset_mm([0, 0, 0], readings)
+                    inside = np.nextafter(limit, dtype(0))
+                    _, readings = detect_contacts(errors, np.full((200, 3), inside))
+                    self.assertEqual(height_offset_mm([0, 0, 0], readings), float(str(inside)))
+
     def test_cli_reports_when_onsets_can_be_confirmed(self):
         errors = np.zeros((220, 3, 3))
         errors[172, :, 0] = 0.42

@@ -60,7 +60,10 @@ def detect_contacts(error_deg, height_mm, *, confirm_ms=1):
     if not confirmed.any(axis=0).all():
         raise ValueError("incomplete probe: not all three fingers confirmed contact")
     ticks = first_ms + confirmed.argmax(axis=0)
-    return ticks.tolist(), heights[ticks, np.arange(3)].tolist()
+    selected = heights[ticks, np.arange(3)]
+    if selected.dtype.type in (np.float16, np.float32):
+        return ticks.tolist(), [float(str(value)) for value in selected]
+    return ticks.tolist(), selected.tolist()
 
 
 def main():
