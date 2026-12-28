@@ -6,6 +6,8 @@
 python -m unittest discover -s experiments/hand-bench -p "test_score_trace.py" -v
 ```
 
+两种模式都需要包含命名数组的 NPZ 文件。可用 `np.savez` 或 `np.savez_compressed` 保存。单个 `np.save` 生成的 NPY 数组即使改名为 `.npz` 也无法使用。遇到空文件、压缩包截断或误传 NPY 时，命令行会将错误写到标准错误流，以状态码 2 退出，不输出评分 JSON。
+
 ## 试算两次 E3
 
 在空目录用 Python 生成一份示例 NPZ。第 32 列对应 MIDI 52，其他键保持静止。

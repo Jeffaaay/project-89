@@ -1,15 +1,54 @@
+from contextlib import redirect_stderr, redirect_stdout
 import io
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
 import numpy as np
 
-from score_trace import score, score_sequence, score_trace
+from score_trace import main, score, score_sequence, score_trace
 
 
 def grade(signal, targets, **kwargs):
     stroke = np.zeros((len(signal), 88))
     stroke[:, 31] = signal
     return score(stroke, 52, targets, np.ones(len(signal), dtype=bool), **kwargs)
+
+
+class TraceInput(unittest.TestCase):
+    modes = (["--key", "60"], ["--sequence", "60", "--first-key", "60", "--step-us", "500"])
+
+    def test_invalid_archives_report_input_errors_without_a_score(self):
+        array = io.BytesIO()
+        np.save(array, [[1], [0]])
+        archive = io.BytesIO()
+        np.savez(archive, strokes=[[1], [0]])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "trace.npz"
+            for case, data in (("empty", b""), ("truncated", archive.getvalue()[:-12]),
+                               ("single array", array.getvalue())):
+                path.write_bytes(data)
+                for args in self.modes:
+                    with self.subTest(case=case, mode=args[0]):
+                        out, err = io.StringIO(), io.StringIO()
+                        with redirect_stdout(out), redirect_stderr(err), self.assertRaises(SystemExit) as exc:
+                            main([str(path), *args])
+                        self.assertEqual(exc.exception.code, 2)
+                        self.assertEqual(out.getvalue(), "")
+                        self.assertIn("NPZ", err.getvalue().splitlines()[-1])
+
+    def test_both_modes_read_compressed_traces(self):
+        stroke = np.zeros((2, 88))
+        stroke[0, 60 - 21] = 1
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "trace.npz"
+            np.savez_compressed(path, stroke=stroke, targets=[[1, 2]], tip_contact=[True, False],
+                                strokes=[[1], [0]])
+            for args, field in zip(self.modes, ("notes_ok", "sequence_ok")):
+                with self.subTest(mode=args[0]), redirect_stdout(io.StringIO()) as out:
+                    main([str(path), *args])
+                    self.assertTrue(json.loads(out.getvalue())[field])
 
 
 class TorqueClipping(unittest.TestCase):

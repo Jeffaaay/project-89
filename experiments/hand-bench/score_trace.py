@@ -2,6 +2,8 @@
 
 import argparse
 import json
+from zipfile import BadZipFile
+import zlib
 
 import numpy as np
 
@@ -118,13 +120,20 @@ def score(stroke, key, targets, tip_contact, unexpected_count=None, *, torque_cl
                 **_clipping_metrics(torque_clipped, len(stroke), 1000))
 
 
+def _open_trace(path):
+    trace = np.load(path, allow_pickle=False)
+    if isinstance(trace, np.ndarray):
+        raise ValueError("expected an NPZ archive with named arrays, got a single NPY array")
+    return trace
+
+
 def score_trace(path, key, unexpected_count=None):
-    with np.load(path, allow_pickle=False) as trace:
+    with _open_trace(path) as trace:
         return score(trace["stroke"], key, trace["targets"], trace["tip_contact"], unexpected_count,
                      torque_clipped=trace.get("torque_clipped"))
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trace", help="NPZ with fixed-key data or a strokes matrix")
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -133,12 +142,12 @@ if __name__ == "__main__":
     parser.add_argument("--first-key", type=int, help="MIDI pitch of the first strokes column")
     parser.add_argument("--step-us", type=int, help="sampling period in microseconds")
     parser.add_argument("--unexpected-count", type=int, help="independently recorded other contacts")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         if args.sequence is not None:
             if args.first_key is None or args.step_us is None or args.unexpected_count is not None:
                 parser.error("--sequence requires --first-key and --step-us and excludes --unexpected-count")
-            with np.load(args.trace, allow_pickle=False) as trace:
+            with _open_trace(args.trace) as trace:
                 result = score_sequence(trace["strokes"], args.sequence,
                                         first_key=args.first_key, step_us=args.step_us,
                                         torque_clipped=trace.get("torque_clipped"))
@@ -146,6 +155,12 @@ if __name__ == "__main__":
             if args.first_key is not None or args.step_us is not None:
                 parser.error("--first-key and --step-us require --sequence")
             result = score_trace(args.trace, args.key, args.unexpected_count)
+    except (EOFError, BadZipFile, zlib.error) as error:
+        parser.error(f"empty or damaged NPZ archive: {error}")
     except (KeyError, OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()
