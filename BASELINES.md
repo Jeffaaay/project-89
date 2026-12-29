@@ -6,7 +6,7 @@ Project 89 用 OpenArm 2.0 双臂与自研灵巧手研究钢琴演奏。先测�
 
 ## 可执行的原版基准
 
-[experiments/robopianist](experiments/robopianist/README.md) 保存固定源码版本、baseline/smoke 配置和本地运行适配器。方法来自 RoboPianist 的 DroQ/SAC、乐谱前瞻、指法/按键奖励与能耗约束。论文解析集中在[研究笔记](https://github.com/Jeffaaay/robotics-research-notes/tree/main/robopianist)。
+[experiments/robopianist](experiments/robopianist/README.md) 保存固定源码版本、baseline/smoke 配置和本地运行适配器。方法来自 RoboPianist 的 DroQ/SAC、乐谱前瞻、指法/按键奖励与能耗约束。参见 [RoboPianist 原论文](https://arxiv.org/abs/2304.04150)和[本项目的适配说明](experiments/robopianist/NOTICE.md)。
 
 分清以下实验身份：
 - **上游参考**：锁定的原 run.sh、train.py 与环境源码，保留直接来源。

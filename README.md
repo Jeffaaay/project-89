@@ -1,4 +1,6 @@
-# Project 89
+# Project 89 — Bimanual Piano Robotics
+
+Two OpenArm 2.0 arms and dexterous hands at the piano. This project studies how wrist position, actuator response and keystroke timing affect synchronization in simulation. Hardware validation is still ahead.
 
 Project 89 研究如何让两条 OpenArm 2.0 机械臂配合自研灵巧手，在钢琴上按谱演奏。我们用琴键反馈检查每个音何时响起、何时松开，以及双手能否在换位后保持同步。
 
@@ -45,7 +47,7 @@ Project 89 研究如何让两条 OpenArm 2.0 机械臂配合自研灵巧手，�
 
 - [ORCA STS 右手仿真](experiments/orca-openarm/README.md) · [双臂负载筛选](design/arm-load/README.md)
 - [可复用 RoboPianist 运行入口](experiments/robopianist/README.md)
-- [RoboPianist 论文方法与失败经验](https://github.com/Jeffaaay/robotics-research-notes/tree/main/robopianist)
+- [RoboPianist 原论文](https://arxiv.org/abs/2304.04150) · [复现版本与适配说明](experiments/robopianist/NOTICE.md)
 - [已有材料与 CAD 证据](design/material-review/README.md)
 - [已有离线模型实验](experiments/offline-inference/README.md)
 

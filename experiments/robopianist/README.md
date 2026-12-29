@@ -2,7 +2,7 @@
 
 状态：2026-12-12 已完成源码核对、配置保存与 8 项主机测试；**未安装或运行 MuJoCo/JAX 训练，未获得演奏成绩**。这里保存下次实验直接使用的入口，不复制上游整个仓库。
 
-[项目目标](../../README.md) · [评价协议](../../BASELINES.md) · [论文分析与失败经验](https://github.com/Jeffaaay/robotics-research-notes/tree/main/robopianist) · [来源与许可证](NOTICE.md)
+[项目目标](../../README.md) · [评价协议](../../BASELINES.md) · [RoboPianist 原论文](https://arxiv.org/abs/2304.04150) · [来源与许可证](NOTICE.md)
 
 ## 保留了什么
 
