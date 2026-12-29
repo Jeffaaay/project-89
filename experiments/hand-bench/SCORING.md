@@ -3,10 +3,34 @@
 用 `--key` 复核 1 kHz 单键连击的时序和接触，用 `--sequence` 核对连续一段键盘上的按键顺序和释放。两种模式都只需 Python 和 NumPy。在仓库根目录运行测试。
 
 ```sh
-python -m unittest discover -s experiments/hand-bench -p "test_score_trace.py" -v
+python -m unittest discover -s experiments/hand-bench -p "test_*.py" -v
 ```
 
 两种模式都需要包含命名数组的 NPZ 文件。可用 `np.savez` 或 `np.savez_compressed` 保存。单个 `np.save` 生成的 NPY 数组即使改名为 `.npz` 也无法使用。遇到空文件、压缩包截断或误传 NPY 时，命令行会将错误写到标准错误流，以状态码 2 退出，不输出评分 JSON。
+
+## 按相同工况比较两种方法
+
+总通过数增加时，哪些原来通过的工况反而失败了？用 `compare_cases.py` 复核仓库已有的[双探针标定结果](../two-probe-calibration/scores.csv)。在仓库根目录运行以下命令，仅需 Python 标准库。
+
+```sh
+python experiments/hand-bench/compare_cases.py experiments/two-probe-calibration/scores.csv --stage fresh --reference B --candidate AB --expected-cases 160
+```
+
+在这 160 组仿真中，B 通过 134 组，AB 通过 156 组。两者共同通过 132 组，共同失败 2 组。AB 挽回 24 组，但在工况 `19` 和 `70` 上退步。输出中的 `gained_cases` 和 `lost_cases` 分别列出这两类工况，方便回查轨迹。
+
+新实验可按下表保存为 UTF-8 CSV。先固定工况、判据和重复试验的汇总方式。每个阶段内，每种方法对每个工况只写一行，`passed` 用 1 表示通过，0 表示失败。
+
+```csv
+stage,case,method,passed,min_speed_m_s
+test,soft,A,1,0.30
+test,hard,A,1,0.50
+test,hard,B,0,
+test,soft,B,1,0.28
+```
+
+选择 `--stage test --reference A --candidate B --expected-cases 2`。工具按工况编号配对，忽略其他阶段和方法。编号去掉首尾空白后按文本区分，重复、空白或两方编号集合不一致都会报错。建议填写 `--expected-cases`，这样即使双方都漏记同一行也能发现。编号和数量相符仍需另查负载、动作和采样条件是否一致。
+
+可选列 `min_speed_m_s` 记录同一键程位置处各次击键中最低的下行速率，单位 m/s，缺测留空。仅在双方都通过且均有读数时比较。示例中 `soft` 的 B 较慢，`hard` 计入退步工况，不参与速度比较。`speed.compared` 是可比组数，`at_least_reference` 含相等，`slower_cases` 和 `missing_cases` 列出较慢和缺测的共同通过工况。省略整列时不报告速度。键速不改变原有通过判定，不能据此推断指尖力或音量。
 
 ## 试算两次 E3
 
