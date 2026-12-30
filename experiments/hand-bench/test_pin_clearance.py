@@ -41,6 +41,36 @@ class PinClearanceTests(unittest.TestCase):
         bore = part([0.3, 0, 1.25, 0, 1.25, 0.5])
         self.assertEqual(measure(self.pin, bore)["radial_clearance_mm"], 0)
 
+    def test_diameter_errors_consume_half_and_axis_offset_consumes_full_amount(self):
+        bore = part([0.3, -2, 1.5, 2, 1.5, 0.5])
+        nominal = measure(self.pin, bore)
+        self.assertNotIn("clearance_lower_bound_mm", nominal)
+        for name, expected in (("pin_oversize_mm", 0.20), ("bore_undersize_mm", 0.20),
+                               ("axis_offset_mm", 0.15)):
+            with self.subTest(name=name):
+                result = measure(self.pin, bore, **{name: 0.1})
+                self.assertAlmostEqual(result.pop("clearance_lower_bound_mm"), expected)
+                self.assertEqual(result, nominal)
+
+    def test_combined_limits_reach_contact_then_exhaust_the_gap(self):
+        bore = part([0.1, 0, 1.8, 0, 1.8, 0.4], [0.3, 0, 1.5, 0, 1.5, 0.5])
+        for offset, expected in ((0.09, 0.01), (0.1, 0), (0.11, -0.01)):
+            with self.subTest(offset=offset):
+                result = measure(self.pin, bore, pin_oversize_mm=0.2,
+                                 bore_undersize_mm=0.1, axis_offset_mm=offset)
+                self.assertEqual(result["bore_z_mm"], 0.3)
+                self.assertEqual(result["radial_clearance_mm"], 0.25)
+                self.assertAlmostEqual(result["clearance_lower_bound_mm"], expected)
+
+    def test_explicit_zero_limits_and_invalid_limits(self):
+        bore = part([0.2, -2, 1.5, 2, 1.5, 0.5])
+        for name in ("pin_oversize_mm", "bore_undersize_mm", "axis_offset_mm"):
+            result = measure(self.pin, bore, **{name: 0})
+            self.assertEqual(result["clearance_lower_bound_mm"], result["radial_clearance_mm"])
+            for value in (-0.01, True, float("nan"), float("inf"), "0.1"):
+                with self.subTest(name=name, value=value), self.assertRaises(ValueError):
+                    measure(self.pin, bore, **{name: value})
+
     def test_invalid_geometry_cannot_produce_a_clearance(self):
         for invalid in (None, part(), part([1, 2]), part([1, 0, 1, 0, 2, 0]),
                         part([1, 0, 1, 0, 2, -1]), part([1, 0, 1, 0, float("nan"), 1]),

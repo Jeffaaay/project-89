@@ -40,28 +40,43 @@ def _radii(part, name):
         yield radius, z
 
 
-def measure(pin, bore):
-    """Return the tightest coaxial envelope across all supplied layers."""
+def measure(pin, bore, *, pin_oversize_mm=None, bore_undersize_mm=None, axis_offset_mm=None):
+    """Report nominal clearance and optionally a lower bound for parallel axes."""
     pin_r, pin_z = max(_radii(pin, "pin"), key=lambda pair: pair[0])
     bore_r, bore_z = min(_radii(bore, "bore"), key=lambda pair: pair[0])
-    return {
+    result = {
         "pin_radius_mm": pin_r,
         "pin_z_mm": pin_z,
         "bore_radius_mm": bore_r,
         "bore_z_mm": bore_z,
         "radial_clearance_mm": bore_r - pin_r,
     }
+    limits = (pin_oversize_mm, bore_undersize_mm, axis_offset_mm)
+    if any(value is not None for value in limits):
+        pin_plus, bore_minus, offset = _numbers(
+            [0 if value is None else value for value in limits], 3, "tolerance limits"
+        )
+        if min(pin_plus, bore_minus, offset) < 0:
+            raise ValueError("tolerance limits must be nonnegative")
+        # Size limits are diametral. The relative axis displacement is already radial.
+        loss = math.fsum((pin_plus / 2, bore_minus / 2, offset))
+        result["clearance_lower_bound_mm"] = result["radial_clearance_mm"] - loss
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("geometry", type=Path, help="JSON with pin and bore segments")
+    parser.add_argument("--pin-oversize-mm", type=float, help="maximum increase in pin diameter")
+    parser.add_argument("--bore-undersize-mm", type=float, help="maximum decrease in bore diameter")
+    parser.add_argument("--axis-offset-mm", type=float, help="maximum relative offset of parallel axes")
     args = parser.parse_args()
     try:
         data = json.loads(args.geometry.read_text(encoding="utf-8-sig"))
         if not isinstance(data, dict):
             raise ValueError("expected a JSON object with pin and bore")
-        result = measure(data.get("pin"), data.get("bore"))
+        result = measure(data.get("pin"), data.get("bore"), pin_oversize_mm=args.pin_oversize_mm,
+                         bore_undersize_mm=args.bore_undersize_mm, axis_offset_mm=args.axis_offset_mm)
         print(json.dumps(result, allow_nan=False))
     except (OSError, ValueError, OverflowError) as error:
         parser.error(str(error))
