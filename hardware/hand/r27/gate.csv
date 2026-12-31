@@ -1,0 +1,31 @@
+id,G6,shell,joint,parts,hand,steps,motions,pairs,refined,contacts,mesh_hits,CAD_hits,hard,flex,blocked_steps,b3_join_cross_hits,tools,tool_pairs,tool_mesh,tool_hits,nominal_pairs,nominal_hits,failures
+P01,0,mono,integral,261,149,148,129,40308,614,45,14,4,2,2,4,0,26,5897,0,0,606,0,PIP_stator/PIP_railL S1_wallR/S1_wallL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P02,0,mono,integral,261,149,148,129,40308,612,42,15,4,2,2,4,0,26,5897,0,0,605,0,PIP_stator/PIP_railL S1_wallR/S1_wallL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P03,0,mono,half,264,152,151,132,41349,622,47,15,5,3,2,5,0,30,6526,0,0,614,0,PIP_stator/PIP_railL PIP_socket/PIP_railL S1_wallR/S1_wallL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P04,0,plates,integral,268,156,155,136,42922,528,54,13,3,1,2,3,0,34,7475,0,0,560,0,PIP_mid/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P05,0,mono,half,264,152,151,132,41349,620,44,16,5,3,2,5,0,30,6526,0,0,613,0,PIP_stator/PIP_railL PIP_socket/PIP_railL S1_wallR/S1_wallL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P06,0,plates,integral,268,156,155,136,42922,525,50,15,3,1,2,3,0,34,7475,0,0,558,0,PIP_mid/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P07,0,plates,half,271,159,158,139,43993,515,58,13,3,1,2,3,0,38,8138,0,0,552,0,PIP_socket/PIP_mid flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P08,0,mono,fork,261,149,148,129,40308,614,46,15,5,3,2,5,0,26,5897,0,0,606,0,PIP_stator/PIP_railL PIP_g1_1/PIP_railL S1_wallR/S1_wallL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P09,0,mono,fork,261,149,148,129,40308,612,43,16,5,3,2,5,0,26,5897,0,0,605,0,PIP_stator/PIP_railL PIP_g1_1/PIP_railL S1_wallR/S1_wallL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P10,0,plates,half,271,159,158,139,43993,512,54,15,3,1,2,3,0,38,8138,0,0,550,0,PIP_socket/PIP_mid flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P11,0,rails,integral,267,155,154,135,42567,525,53,13,3,1,2,3,0,34,7445,0,0,557,0,PIP_stator/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P12,0,plates,fork,268,156,155,136,42922,542,55,14,4,2,2,4,0,34,7475,0,0,574,0,PIP_mid/PIP_railL PIP_g1_1/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P13,0,plates,fork,268,156,155,136,42922,539,51,16,4,2,2,4,0,34,7475,0,0,572,0,PIP_mid/PIP_railL PIP_g1_1/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P14,0,rails,integral,267,155,154,135,42567,522,49,15,3,1,2,3,0,34,7445,0,0,555,0,PIP_stator/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P15,0,rails,half,270,158,157,138,43635,534,55,14,4,2,2,4,0,38,8104,0,0,566,0,PIP_stator/PIP_railL PIP_socket/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P16,0,rails,half,270,158,157,138,43635,531,51,16,4,2,2,4,0,38,8104,0,0,564,0,PIP_stator/PIP_railL PIP_socket/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P17,0,rails,fork,267,155,154,135,42567,532,54,14,4,2,2,4,0,34,7445,0,0,564,0,PIP_stator/PIP_railL PIP_g1_1/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P18,0,rails,fork,267,155,154,135,42567,529,50,16,4,2,2,4,0,34,7445,0,0,562,0,PIP_stator/PIP_railL PIP_g1_1/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P19,0,mono,integral,261,149,148,129,40308,614,45,16,4,2,2,4,0,26,5897,0,0,606,0,PIP_stator/PIP_railL S1_wallR/S1_wallL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P20,0,mono,integral,261,149,148,129,40308,612,42,17,4,2,2,4,0,26,5897,0,0,605,0,PIP_stator/PIP_railL S1_wallR/S1_wallL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P21,0,plates,integral,268,156,155,136,42922,528,54,15,3,1,2,3,0,34,7475,0,0,560,0,PIP_mid/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P22,0,mono,half,264,152,151,132,41349,622,47,17,5,3,2,5,0,30,6526,0,0,614,0,PIP_stator/PIP_railL PIP_socket/PIP_railL S1_wallR/S1_wallL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P23,0,mono,half,264,152,151,132,41349,620,44,18,5,3,2,5,0,30,6526,0,0,613,0,PIP_stator/PIP_railL PIP_socket/PIP_railL S1_wallR/S1_wallL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P24,0,plates,integral,268,156,155,136,42922,525,50,17,3,1,2,3,0,34,7475,0,0,558,0,PIP_mid/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P25,0,mono,fork,261,149,148,129,40308,614,46,17,5,3,2,5,0,26,5897,0,0,606,0,PIP_stator/PIP_railL PIP_g1_1/PIP_railL S1_wallR/S1_wallL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P26,0,plates,half,271,159,158,139,43993,515,58,15,3,1,2,3,0,38,8138,0,0,552,0,PIP_socket/PIP_mid flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P27,0,mono,fork,261,149,148,129,40308,612,43,18,5,3,2,5,0,26,5897,0,0,605,0,PIP_stator/PIP_railL PIP_g1_1/PIP_railL S1_wallR/S1_wallL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P28,0,plates,half,271,159,158,139,43993,512,54,17,3,1,2,3,0,38,8138,0,0,550,0,PIP_socket/PIP_mid flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P29,0,plates,fork,268,156,155,136,42922,542,55,16,4,2,2,4,0,34,7475,0,0,574,0,PIP_mid/PIP_railL PIP_g1_1/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
+P30,0,rails,integral,267,155,154,135,42567,525,53,15,3,1,2,3,0,34,7445,0,0,557,0,PIP_stator/PIP_railL flex_ABD_read/ABD_shell ABD_base/flex_ABD_read
