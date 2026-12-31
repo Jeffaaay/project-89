@@ -32,6 +32,18 @@ test,soft,B,1,0.28
 
 可选列 `min_speed_m_s` 记录同一键程位置处各次击键中最低的下行速率，单位 m/s，缺测留空。仅在双方都通过且均有读数时比较。示例中 `soft` 的 B 较慢，`hard` 计入退步工况，不参与速度比较。`speed.compared` 是可比组数，`at_least_reference` 含相等，`slower_cases` 和 `missing_cases` 列出较慢和缺测的共同通过工况。省略整列时不报告速度。键速不改变原有通过判定，不能据此推断指尖力或音量。
 
+### 逐组比较最低键速
+
+两种方法都能完成击键时，可以再看候选方法的最低键速达到参考方法的几成。将上面的 CSV 保存为 `speeds.csv`，运行以下命令。
+
+```sh
+python experiments/hand-bench/compare_cases.py speeds.csv --stage test --reference A --candidate B --expected-cases 2 --speed-ratios
+```
+
+工具先在每个可比工况内计算候选最低键速除以参考最低键速，再对这些比值取中位数。示例中仅 `soft` 满足条件，`speed.ratios.compared` 为 1，`median` 和 `minimum` 均约为 0.9333，即参考值的 93.33%。`minimum_cases` 列出所有并列最低的工况编号。
+
+只有双方都通过、均有读数且参考键速大于零的工况才计入比值。参考值为零的已测工况列入 `zero_reference_cases`，仍参加原有的快慢比较。参考值为正、候选值为零时比值为零。没有可用比值时，中位数和最小值均为 `null`。此选项要求提供 `min_speed_m_s` 列，省略选项时输出保持不变。
+
 ## 试算两次 E3
 
 在空目录用 Python 生成一份示例 NPZ。第 32 列对应 MIDI 52，其他键保持静止。
