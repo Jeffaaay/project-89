@@ -34,6 +34,40 @@ class PairedCases(unittest.TestCase):
         self.assertEqual(result["speed"], dict(compared=3, at_least_reference=2,
                                                slower_cases=["b"], missing_cases=["c"]))
 
+    def test_median_of_paired_ratios_and_all_tied_minima(self):
+        rows = ("test,d,A,1,0.5\ntest,a,A,1,0.1\ntest,c,A,1,1.0\ntest,b,A,1,0.2\n"
+                "test,a,B,1,0.05\ntest,b,B,1,0.2\ntest,c,B,1,0.5\ntest,d,B,1,0.75\n")
+        result = paired(rows, speed_ratios=True)
+        ratios = result["speed"].pop("ratios")
+        self.assertEqual(result, paired(rows))
+        self.assertEqual(ratios, dict(compared=4, median=0.75, minimum=0.5,
+                                      minimum_cases=["a", "c"], zero_reference_cases=[]))
+
+    def test_ratios_keep_zero_candidate_but_exclude_missing_failed_and_zero_reference(self):
+        rows = ("test,a,A,1,0\ntest,a,B,1,0.3\ntest,b,A,1,0.2\ntest,b,B,1,0\n"
+                "test,c,A,1,0.1\ntest,c,B,1,\ntest,d,A,1,1\ntest,d,B,0,0.1\n")
+        speed = paired(rows, speed_ratios=True)["speed"]
+        self.assertEqual(speed["compared"], 2)
+        self.assertEqual(speed["missing_cases"], ["c"])
+        self.assertEqual(speed["ratios"], dict(compared=1, median=0, minimum=0,
+                                               minimum_cases=["b"], zero_reference_cases=["a"]))
+
+    def test_undefined_ratios_have_no_minimum_or_median(self):
+        speed = paired("test,x,A,1,0\ntest,x,B,1,0\n", speed_ratios=True)["speed"]
+        self.assertEqual(speed["ratios"], dict(compared=0, median=None, minimum=None,
+                                               minimum_cases=[], zero_reference_cases=["x"]))
+        with self.assertRaisesRegex(ValueError, "min_speed_m_s"):
+            compare(io.StringIO("stage,case,method,passed\n"), stage="test",
+                    reference="A", candidate="B", speed_ratios=True)
+
+    def test_unrepresentable_ratios_cannot_produce_infinity_or_false_zero(self):
+        for value in ("1e400", "1e-400", "1e1000000"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "ratio"):
+                paired(f"test,x,A,1,1\ntest,x,B,1,{value}\n", speed_ratios=True)
+        with self.assertRaisesRegex(ValueError, "median speed ratio"):
+            paired("test,x,A,1,1\ntest,x,B,1,3e-324\ntest,y,A,1,1\ntest,y,B,1,0\n",
+                   speed_ratios=True)
+
     def test_reject_duplicate_unpaired_empty_or_short_sets(self):
         pair = "test,x,A,1,\ntest,x,B,0,\n"
         for data in ("", pair + "test,x,A,1,\n", pair + "test,y,B,1,\n",
