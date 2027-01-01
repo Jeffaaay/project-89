@@ -4,20 +4,20 @@
 
 ## 先看哪一版
 
-**[当前左食指](index-a06/README.md)**　[A05](index-a06/a05/README.md) 解释电机怎么让手指动，[A06](index-a06/a06/README.md) 解释弯曲时排线往哪里走。两份记录对应同一根四轴手指。当前线槽超出外形，轻按和重击的计算也有差距。完整装配、电路与实物对照仍待验证。
+**[当前左食指 A07](index-a07/README.md)**　从[传动与内件装入](index-a07/mech/README.md)、[内部卷带](index-a07/dynamic/LOOP.md)或[读头板和供电](index-a07/electronics/README.md)查看同一根手指。A05 保留传动基线，A06 保留外置线槽超出目标轮廓的失败案例。当前还不能认定原壳全行程无碰撞，也没有实物装配或通电记录。
 
 [版本沿革和复查入口](index-a06/README.md#版本与复查) · [20 轴目标](wuji-targets.csv) · [项目验收顺序](../../README.md#p2-hand-milestones)
 
 ## P2 怎么推进
 
 1. **对标参数已整理。** [20 轴参数表](wuji-targets.csv)分列 2.3 机械行程、12 V 空载速度、MIT_V2 基础控制配置、2.2 MJCF 与旧 SuperDex Beta 1 模型限幅。表中的角度为机械行程，装上软体后可达范围可能缩小。实测栏留空表示尚未测量。整手本体约 180 × 80 × 40 mm，含软体、转接座和法兰约 830 g，外接转接线另计。整手空载开合 4 Hz，每轴控制 1 kHz。指尖峰值力 ≥12 N、关节回差 <1° 为 [Hand 2 系列指标](https://www.wuji.tech/zh/hand2)。
-2. **先验证一根食指。** 早期布局参考 [2.2 STEP](https://github.com/wuji-technology/wuji-description/tree/main/hand2/hand2_2/body/step)。当前研究按 [2.3 左手公开模型](https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/body) 的外形与轴位规划指根屈伸、侧摆、中节和末节。电机、减速、编码器、板卡和线槽是自研候选。下一步先在原轮廓内布置中间关节导槽，再核对走线、可装性和热预算。
+2. **先验证一根食指。** 早期布局参考 [2.2 STEP](https://github.com/wuji-technology/wuji-description/tree/main/hand2/hand2_2/body/step)。当前研究按 [2.3 左手公开模型](https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/body) 的外形与轴位规划指根屈伸、侧摆、中节和末节。电机、减速、编码器、板卡和线槽是自研候选。下一步优先评估中间关节卷带成形、末节压合和分壳固定，复核轮流采样下的按键时序及热预算。
 3. **单指验证后扩至整手。** 先测带载速度、持续力矩、峰值及允许时长、回差、反驱力和温升，用未调参工况复核仿真。再验证五指共架、共板和并发散热，记录质心、惯量和腕接口。具体减速比仍待确认。整手约 18 W 持续输入的[厂商热试验](https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/specs.md)不能换算成单轴持续力矩。
 4. **交主线验收。** 依次复测同键不同姿态、黑白键三音保持、5/8/10 Hz 复奏、换位、力度和长时间演奏。保留失败轨迹和独立测力数据，见[测试方法](../../BUILD.md#finger-test)与[旧模型边界](../../BASELINES.md#wuji-reference)。
 
 食指四轴按上述顺序的空载速度为 15、9.5、38、35 rad/s。[基础控制方案](https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/best-practices.md)的限幅为 0.6204、0.25095、0.25095、0.25095 N·m。这些值仅用于对比控制配置。单轴峰值、持续力矩和减速比需要独立测量。角度和编号见[关节表](https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/joint-table.md)。
 
-本轮手部研究快照为 `research/compact-hand-a06`，归档入口在 [main 的食指目录](index-a06/README.md)，手臂关节由[驱动器研究](../arm-drive/README.md)负责。以下保留 ORCA 16 路手指加 1 路腕部的旧设计和对照数据，仅用于判断收益。
+本轮手部研究快照为 `research/compact-hand-a07`，归档入口在 [main 的食指目录](index-a07/README.md)，手臂关节由[驱动器研究](../arm-drive/README.md)负责。以下保留 ORCA 16 路手指加 1 路腕部的旧设计和对照数据，仅用于判断收益。
 
 ## ORCA 对照 · 哪一层壳可以去掉
 
