@@ -1,0 +1,10 @@
+{
+  "meshes": 377,
+  "frames": 268,
+  "coils": 3,
+  "pcb_images": 18,
+  "reference_max_mm": 4.254982504273245e-06,
+  "installed_max_mm": 3.820501571912629e-06,
+  "key_max_mm": 9.522929680372272e-07,
+  "encoder_max_rad": 7.302455140578701e-09
+}

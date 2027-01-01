@@ -1,0 +1,11 @@
+station,skin,projected_contact_mm2,transfer_volume_mm3,design_footprint_mm2
+255,root1_neg,13.86,1.1088,13.86
+255,root2_neg,10.23,0.8184,10.23
+256,root1_pos,13.86,1.1088,13.86
+256,root2_pos,10.23,0.8184,10.23
+257,piece2_neg,25.76,2.0608,25.76
+257,piece3_neg,25.76,2.0608,25.76
+257,pulp_neg,14.7,1.176,14.7
+258,piece2_pos,25.76,2.0608,25.76
+258,piece3_pos,25.76,2.0608,25.76
+258,piece4_pos,13.888,1.11104,13.888
