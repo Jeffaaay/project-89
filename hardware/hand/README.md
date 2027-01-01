@@ -4,14 +4,14 @@
 
 ## 先看哪一版
 
-**[当前左食指 A10](index-a10/README.md)**　按四轴单指研究装配与固定腕位按键。八块测角板随单指布置，一块功率板留在桌面。保留五指 20 轴运动模型作对照，尚未完成整手实物集成。
+**[当前左食指 A11](index-a11/README.md)**　固定腕位按一枚虚拟琴键。四个电机端和四个关节端读头在指内与掌部，功率板留在桌面。五指 20 轴运动模型作对照。实物台架和整手联调待做。
 
 | 想看什么 | 从这里开始 |
 |---|---|
-| 怎么把零件装进去 | [掌座与引线](index-a09/palm/README.md) · [指尖与夹具](index-a10/pad/README.md) · [整体复核](index-a10/LOOP.md) |
-| PCB 和排线 | [A07 电路与板卡](index-a07/electronics/README.md) · [A08 铜宽和供电](index-a08/rail/README.md) · [A09 排线夹具](index-a09/end/README.md) · [A10 端接与误差](index-a10/seat/README.md) |
-| 能不能连续弹 | [双编码器离线闭环](index-a10/bus/README.md) · [接触模型和实算](index-a10/LOOP.md) · [极限角干涉](index-a09/origin/independent/README.md) |
-| 早期对照 | [A05 和 A06 传动及外置线槽](index-a06/README.md) · [A07 内件](index-a07/mech/README.md) · [A08 分壳与按键](index-a08/README.md) · [A09 装配和相位模型](index-a09/README.md) |
+| 怎么把零件装进去 | [读头夹具](index-a11/sensor/README.md) · [掌座与引线](index-a09/palm/README.md) · [指尖与夹具](index-a10/pad/README.md) · [装配路径与壳体](index-a11/LOOP.md) |
+| PCB 和排线 | [A11 卷带和电源](index-a11/flex/README.md) · [A07 电路与板卡](index-a07/electronics/README.md) · [A08 铜宽和供电](index-a08/rail/README.md) · [A09 排线夹具](index-a09/end/README.md) · [A10 端接与误差](index-a10/seat/README.md) |
+| 能不能连续弹 | [A11 控制和失效](index-a11/control/README.md) · [双编码器离线闭环](index-a10/bus/README.md) · [接触模型和实算](index-a10/LOOP.md) · [极限角干涉](index-a09/origin/independent/README.md) |
+| 早期对照 | [A05 和 A06 传动及外置线槽](index-a06/README.md) · [A07 内件](index-a07/mech/README.md) · [A08 分壳与按键](index-a08/README.md) · [A09 装配和相位模型](index-a09/README.md) · [A10 端接和齿面](index-a10/README.md) |
 
 [版本沿革和复查入口](index-a06/README.md#版本与复查) · [20 轴目标](wuji-targets.csv) · [项目验收顺序](../../README.md#p2-hand-milestones)
 
@@ -24,7 +24,7 @@
 
 食指四轴按上述顺序的空载速度为 15、9.5、38、35 rad/s。[基础控制方案](https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/best-practices.md)的限幅为 0.6204、0.25095、0.25095、0.25095 N·m。这些值仅用于对比控制配置。单轴峰值、持续力矩和减速比需要独立测量。角度和编号见[关节表](https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/joint-table.md)。
 
-本轮手部研究快照为 `research/compact-hand-a10`，归档入口在 [main 的食指目录](index-a10/README.md)，手臂关节由[驱动器研究](../arm-drive/README.md)负责。以下保留 ORCA 16 路手指加 1 路腕部的旧设计和对照数据，仅用于判断收益。
+本轮手部研究快照为 `research/compact-hand-a11`，归档入口在 [main 的食指目录](index-a11/README.md)，手臂关节由[驱动器研究](../arm-drive/README.md)负责。以下保留 ORCA 16 路手指加 1 路腕部的旧设计和对照数据，仅用于判断收益。
 
 ## ORCA 对照 · 哪一层壳可以去掉
 
