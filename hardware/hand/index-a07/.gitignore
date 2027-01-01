@@ -1,0 +1,8 @@
+*.npz
+*.dll
+*.log
+*.step
+*.stp
+*.png
+*.blend
+__pycache__/

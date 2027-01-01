@@ -1,0 +1,31 @@
+﻿band,trial,label,target,moved,remain,poses,fail
+B0_palm,direct,proximal preform,B0_palm,19,252,181,19
+B0_palm,extract,case2_dorsal,case2_dorsal,2,269,181,0
+B0_palm,extract,case2_ventral,case2_ventral,2,267,181,0
+B0_palm,extract,elbow cap,P_L3_in,1,266,181,0
+B0_palm,extract,cassette or bridge,P_L2_out,1,265,181,0
+B0_palm,extract,side retaining ring,L3_stop1,1,264,181,0
+B0_palm,extract,lateral post through preform,L3_keyshaft,2,262,181,0
+B0_palm,extract,root sensor branch,X2_tail,2,260,181,0
+B0_palm,extract,integral sleeve and elbow onto spindle,L2_sleeve,2,258,181,0
+B0_palm,extract,finger to proximal preform,L3_shaftNew,173,85,181,0
+B0_palm,extract,proximal preform,B0_palm,21,64,181,0
+B0_palm,insert,proximal preform,B0_palm,21,64,146,0
+B0_palm,insert,finger to proximal preform,L3_shaftNew,173,85,146,0
+B0_palm,insert,integral sleeve and elbow onto spindle,L2_sleeve,2,258,146,0
+B0_palm,insert,root sensor branch,X2_tail,2,260,146,0
+B0_palm,insert,lateral post through preform,L3_keyshaft,2,262,146,0
+B0_palm,insert,side retaining ring,L3_stop1,1,264,146,0
+B0_palm,insert,cassette or bridge,P_L2_out,1,265,146,0
+B0_palm,insert,elbow cap,P_L3_in,1,266,146,0
+B0_palm,insert,case2_ventral,case2_ventral,2,267,146,0
+B0_palm,insert,case2_dorsal,case2_dorsal,2,269,146,0
+B2_out,direct,distal preform,B2_out,10,261,181,9
+B2_out,extract,case2_dorsal,case2_dorsal,2,269,181,0
+B2_out,extract,case2_ventral,case2_ventral,2,267,181,0
+B2_out,extract,distal retainer,P_L4_out,1,266,181,0
+B2_out,extract,distal preform,B2_out,10,256,181,0
+B2_out,insert,distal preform,B2_out,10,256,146,0
+B2_out,insert,distal retainer,P_L4_out,1,266,146,0
+B2_out,insert,case2_ventral,case2_ventral,2,267,146,0
+B2_out,insert,case2_dorsal,case2_dorsal,2,269,146,0

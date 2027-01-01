@@ -1,0 +1,40 @@
+﻿id,label,moving,installed,bbox_pairs,samples,fail
+77,mount flex to PCB,7,3,140,47,0
+78,joint sensor onto ledge,7,5,454,44,0
+133,mount flex to PCB,7,3,140,47,0
+134,joint sensor onto ledge,7,5,454,44,0
+136,close cheek,7,75,757,47,0
+138,close cheek,2,7,0,34,0
+180,mount flex to PCB,7,3,140,47,0
+181,joint sensor onto ledge,7,5,532,44,0
+183,close cheek,7,36,1531,62,0
+185,close cheek,2,7,0,34,0
+186,close cheek,7,94,757,47,0
+186,close cheek,10,7,0,47,0
+187,close cheek,2,14,0,34,0
+195,distal post,3,7,620,149,0
+196,distal retaining ring,1,7,0,32,0
+197,join driving arm to barrel,3,7,42,164,0
+198,middle post with distal drive,7,113,0,149,0
+198,middle post with distal drive,55,14,620,149,0
+199,middle retaining ring,1,21,0,32,0
+207,fixed base route,1,21,0,22,0
+208,fixed base route,1,21,0,34,0
+226,distal preform,11,178,29356,332,0
+226,distal preform,10,21,0,332,0
+226.5,close M5 pad and arm from jig offset,7,140,63,9,0
+226.5,close M5 pad and arm from jig offset,52,25,0,9,0
+227,distal retainer,1,32,14,17,0
+232,proximal preform,20,44,60643,149,0
+233,finger to proximal preform,32,85,3859,159,0
+233,finger to proximal preform,168,20,66688,159,0
+234,root post and offset elbow,3,52,4903,119,0
+235,root retaining ring,1,52,1292,109,0
+237,MCP magnet,2,52,2480,107,0
+243,MCP sensor,6,52,6765,117,0
+245,root sensor branch,2,52,3135,99,0
+250,join rockers to axle ends,5,52,1911,64,0
+251,lateral post through preform,2,52,3480,172,0
+252,side retaining ring,1,52,380,32,0
+253,cassette or bridge,1,52,437,29,0
+254,elbow cap,1,52,76,17,0

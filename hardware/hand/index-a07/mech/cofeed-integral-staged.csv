@@ -1,0 +1,142 @@
+﻿id,step,moving,fixed,poses,bbox_pairs,contacts,failures
+3,front bearing into cap,1,1,19,13,1,0
+4,cap over journal,2,3,97,176,0,0
+5,front thrust ring from rear,1,5,79,71,1,0
+7,slide and retain rotor in jig,2,6,77,136,1,0
+8,rear thrust ring,1,8,39,33,1,0
+13,stator around rotor,5,9,92,430,0,0
+14,seat rear bearing,1,1,22,15,1,0
+15,rear pilot,2,14,39,187,0,0
+16,rotor magnet,1,16,7,0,0,0
+19,locate rotor sensor board,3,17,7,0,0,0
+22,close negative shell,2,20,89,831,5,0
+23,close positive shell,2,22,82,567,5,0
+27,seat thrust bushing,1,1,39,31,1,0
+28,bridge along worm shaft,2,4,37,60,0,0
+29,outer collar,1,6,24,30,1,0
+30,press spur,1,7,22,26,1,0
+31,mesh spur from face,8,24,22,29,0,0
+32,seat tip bushing,1,1,14,8,1,0
+33,capture worm tip,2,32,39,59,0,0
+38,crank stud,1,2,17,12,1,0
+39,rocker stud,1,2,17,12,1,0
+40,rod over crank stud,3,1,19,13,0,0
+41,rod over rocker stud,3,4,99,13,0,0
+42,install integral shafts as four-bar,7,2,102,130,1,0
+43,inner output ring,1,9,59,23,1,0
+48,MCP board on carrier,3,3,34,73,0,0
+49,thread sensor carrier on bare spindle,6,10,87,230,0,0
+51,prebond magnet to ring,2,1,7,0,0,0
+52,MCP ring with magnet,3,16,69,208,1,0
+53,radial wheel engagement,19,34,124,30,0,0
+54,seat output bushing,1,1,24,18,1,0
+55,palm strut,2,53,59,49,1,0
+56,outer output ring,1,55,42,3,1,0
+57,seat MCP bushing,1,1,19,11,1,0
+58,rail over bare spindle,2,56,64,77,1,0
+59,root outside retainer,1,58,47,38,1,0
+62,front bearing into cap,1,1,17,11,1,0
+63,cap over journal,2,3,79,141,0,0
+64,front thrust ring from rear,1,5,64,56,1,0
+66,slide and retain rotor in jig,2,6,62,104,1,0
+67,rear thrust ring,1,8,29,23,1,0
+69,stator around rotor,2,9,74,347,0,0
+70,seat rear bearing,1,1,22,15,1,0
+71,rear pilot,2,11,29,80,0,0
+73,rotor magnet,2,13,9,4,0,0
+77,seat thrust bushing,1,1,37,30,1,0
+78,bridge along worm shaft,2,4,37,58,0,0
+79,outer collar,1,6,22,28,1,0
+80,press spur,1,7,19,24,1,0
+81,mesh spur from face,8,15,19,27,0,0
+82,seat tip bushing,1,1,19,11,1,0
+83,capture worm tip,2,23,54,94,0,0
+86,output magnet,2,2,9,0,0,0
+87,radial wheel engagement,4,25,99,26,0,0
+88,cheek bushing,1,1,22,14,1,0
+94,mount flex to PCB,1,3,47,75,1,0
+95,joint sensor onto ledge,4,5,44,137,1,0
+97,cheek bushing,1,1,22,14,1,0
+100,front bearing into cap,1,1,17,11,1,0
+101,cap over journal,2,3,79,141,0,0
+102,front thrust ring from rear,1,5,64,56,1,0
+104,slide and retain rotor in jig,2,6,62,104,1,0
+105,rear thrust ring,1,8,29,23,1,0
+107,stator around rotor,2,9,74,347,0,0
+108,seat rear bearing,1,1,22,15,1,0
+109,rear pilot,2,11,29,80,0,0
+111,rotor magnet,2,13,9,4,0,0
+120,center encoder sandwich,9,29,7,0,0,0
+121,join opposing motor,15,38,7,0,0,0
+126,close lower split shell,2,53,72,550,4,0
+127,close upper split shell,2,55,72,591,4,0
+128,close negative shell,2,57,72,580,4,0
+129,close positive shell,2,59,72,571,4,0
+133,seat thrust bushing,1,1,37,30,1,0
+134,bridge along worm shaft,2,4,37,58,0,0
+135,outer collar,1,6,22,28,1,0
+136,press spur,1,7,19,24,1,0
+137,mesh spur from face,8,61,19,27,0,0
+138,seat tip bushing,1,1,17,11,1,0
+139,capture worm tip,2,69,54,94,0,0
+142,output magnet,2,2,7,0,0,0
+143,radial wheel engagement,4,71,99,26,0,0
+144,cheek bushing,1,1,22,14,1,0
+150,mount flex to PCB,1,3,47,75,1,0
+151,joint sensor onto ledge,4,5,44,137,1,0
+153,close cheek,10,75,47,233,2,0
+154,cheek bushing,1,1,22,14,1,0
+155,close cheek,2,85,34,12,1,0
+158,front bearing into cap,1,1,17,11,1,0
+159,cap over journal,2,3,79,141,0,0
+160,front thrust ring from rear,1,5,64,56,1,0
+162,slide and retain rotor in jig,2,6,62,104,1,0
+163,rear thrust ring,1,8,29,23,1,0
+165,stator around rotor,2,9,74,347,0,0
+166,seat rear bearing,1,1,22,15,1,0
+167,rear pilot,2,11,29,80,0,0
+169,rotor magnet,2,13,9,4,0,0
+172,locate rotor sensor board,3,15,7,0,0,0
+175,close negative shell,2,18,72,401,5,0
+176,close positive shell,2,20,72,400,5,0
+180,seat thrust bushing,1,1,37,30,1,0
+181,bridge along worm shaft,2,4,37,58,0,0
+182,outer collar,1,6,22,28,1,0
+183,press spur,1,7,19,24,1,0
+184,mesh spur from face,8,22,19,27,0,0
+185,seat tip bushing,1,1,17,11,1,0
+186,capture worm tip,2,30,54,94,0,0
+189,output magnet,2,2,7,0,0,0
+190,radial wheel engagement,4,32,99,26,0,0
+191,cheek bushing,1,1,22,14,1,0
+197,mount flex to PCB,1,3,47,75,1,0
+198,joint sensor onto ledge,4,5,44,137,1,0
+200,close cheek,10,36,62,461,3,0
+201,cheek bushing,1,1,22,14,1,0
+202,close cheek,2,46,34,12,1,0
+203,close cheek,10,87,47,233,2,0
+204,close cheek,2,97,34,12,1,0
+205,lateral outer collar,1,1,142,135,1,0
+206,arm onto shoulder,1,1,12,6,1,0
+207,outer collar,1,2,142,135,1,0
+208,arm onto shoulder,1,1,12,6,1,0
+209,outer collar,1,2,142,135,1,0
+210,distal post,3,48,149,1441,1,0
+211,distal retaining ring,1,51,32,25,1,0
+212,join driving arm to barrel,3,52,164,16,1,0
+213,middle post with distal drive,55,99,149,1441,1,0
+214,middle retaining ring,1,154,32,25,1,0
+221,fixed base route,1,59,52,0,0,0
+222,fixed base route,1,155,22,0,0,0
+223,fixed base route,1,156,34,0,0,0
+241,distal preform,10,157,332,602,2,0
+241.5,close M5 pad and arm from jig offset,52,115,9,36,1,0
+242,distal retainer,1,167,17,14,1,0
+247,proximal preform,21,60,149,421,1,0
+248,finger to proximal preform,168,81,159,89,2,0
+249,integral sleeve and elbow onto spindle,2,249,107,849,1,0
+251,root sensor branch,2,251,99,149,1,0
+252,lateral post through preform,2,253,172,1678,2,0
+253,side retaining ring,1,255,32,45,1,0
+254,cassette or bridge,1,256,29,0,0,0
+255,elbow cap,1,257,17,18,1,0

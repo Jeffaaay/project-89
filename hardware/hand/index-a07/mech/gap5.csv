@@ -1,0 +1,7 @@
+﻿id,operation,samples,events,count,failed
+197,join driving arm to barrel,164,58,0,[]
+198,middle post with distal drive,149,2061,0,[]
+199,middle retaining ring,32,25,0,[]
+208,fixed base route,34,0,0,[]
+226,distal preform,332,29958,0,[]
+226.5,close M5 face,9,99,0,[]

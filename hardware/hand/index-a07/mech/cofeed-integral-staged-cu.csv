@@ -1,0 +1,36 @@
+﻿id,label,moving,installed,bbox_pairs,samples,fail
+94,mount flex to PCB,7,3,140,47,0
+95,joint sensor onto ledge,7,5,454,44,0
+150,mount flex to PCB,7,3,140,47,0
+151,joint sensor onto ledge,7,5,454,44,0
+153,close cheek,7,75,757,47,0
+155,close cheek,2,7,0,34,0
+197,mount flex to PCB,7,3,140,47,0
+198,joint sensor onto ledge,7,5,532,44,0
+200,close cheek,7,36,1531,62,0
+202,close cheek,2,7,0,34,0
+203,close cheek,7,94,757,47,0
+203,close cheek,10,7,0,47,0
+204,close cheek,2,14,0,34,0
+210,distal post,3,7,620,149,0
+211,distal retaining ring,1,7,0,32,0
+212,join driving arm to barrel,3,7,42,164,0
+213,middle post with distal drive,7,113,0,149,0
+213,middle post with distal drive,55,14,620,149,0
+214,middle retaining ring,1,21,0,32,0
+222,fixed base route,1,21,0,22,0
+223,fixed base route,1,21,0,34,0
+241,distal preform,11,178,29356,332,0
+241,distal preform,10,21,0,332,0
+241.5,close M5 pad and arm from jig offset,7,140,63,9,0
+241.5,close M5 pad and arm from jig offset,52,25,0,9,0
+242,distal retainer,1,32,14,17,0
+247,proximal preform,20,60,77053,149,0
+248,finger to proximal preform,32,101,3859,159,0
+248,finger to proximal preform,168,20,66688,159,0
+249,integral sleeve and elbow onto spindle,2,52,2356,107,0
+251,root sensor branch,2,52,3135,99,0
+252,lateral post through preform,2,52,3480,172,0
+253,side retaining ring,1,52,380,32,0
+254,cassette or bridge,1,52,437,29,0
+255,elbow cap,1,52,76,17,0
