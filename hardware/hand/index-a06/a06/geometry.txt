@@ -1,0 +1,41 @@
+bridge 0 626 5672 [('J4_flange-1', 0.07999999999999297), ('J4_flange1', 0.07999999999999297), ('J4_roof', 0.09499999999999353), ('J4_floor', 0.09499999999999709), ('F4', 0.22999999999999554), ('J4_drum', 0.469999999999998), ('l_middle_finger_middle', 4.680459921747659), ('l_middle_finger_proximal_abd', 5.686344668825857)]
+cover J2_roof collides False
+cover J2_flange1 collides False
+cover J3_roof collides False
+cover J3_flange1 collides False
+cover J4_roof collides False
+cover J4_flange1 collides False
+cover J5_roof collides False
+cover J5_flange1 collides False
+
+elastic 49 49 804 [('J4_bridge', 1.7446981193103284e-08), ('J4_edges', 2.519455133409565e-08), ('J4_drum', 1.3138383999902673e-05), ('J4_flange1', 0.1499999999999968), ('J4_flange-1', 0.14999999999999858), ('J4_stem', 0.14999999999999858), ('J4_roof', 0.16499999999999737), ('J4_floor', 0.16499999999999915), ('J4_landing', 0.21840329667841066), ('J4_clamp1', 0.265095219996901), ('J4_tab1', 0.2654936874437472)]
+Counter({'J4_edges': 49, 'J4_bridge': 49}) []
+cable to caps 2 0.15000000000000036
+cable to caps 3 0.15000000000000036
+cable to caps 4 0.15000000000000036
+cable to caps 5 0.15000000000000036
+
+worst self clearance at 73.0 degrees. Copper peak-to-peak (%) centered, eccentric [0.21818182 0.58181818]
+2 samples 151 bad 0.0 min [-6.0000000e+01  3.0585794e+01  3.0585039e+01  5.0200000e-04
+  0.0000000e+00  4.8258970e+00  7.4500000e+00  2.6662063e+01
+  1.0000000e+00] max [9.0000000e+01 3.0585794e+01 3.0585292e+01 7.5600000e-04 0.0000000e+00
+ 4.8534000e+00 1.1638790e+01 2.6662063e+01 1.0000000e+00]
+curvature range 0.36363636363636365 reverse 0 guides {'floor': 0.165, 'roof': 0.165, 'edges': 0.23, 'drum': 0.17972, 'flange-1': 0.15, 'flange1': 0.15, 'hub': 1.86972, 'tab0': 0.25123, 'clamp0': 0.25123, 'tab1': 0.37798, 'clamp1': 0.37798, 'landing': 0.2184, 'exit': 1.2}
+worst self clearance at -23.0 degrees. Copper peak-to-peak (%) centered, eccentric [0.21818182 0.58181818]
+3 samples 81 bad 0.0 min [-4.0000000e+01  2.7793268e+01  2.7792686e+01  5.0300000e-04
+  0.0000000e+00  4.8258970e+00  7.4500000e+00  2.3869537e+01
+  1.0000000e+00] max [4.0000000e+01 2.7793268e+01 2.7792764e+01 5.8200000e-04 0.0000000e+00
+ 4.8534000e+00 9.6840210e+00 2.3869537e+01 1.0000000e+00]
+curvature range 0.36363636363636365 reverse 0 guides {'floor': 0.165, 'roof': 0.165, 'edges': 0.23, 'drum': 0.17987, 'flange-1': 0.15, 'flange1': 0.15, 'hub': 1.86987, 'tab0': 0.25123, 'clamp0': 0.25123, 'tab1': 0.37798, 'clamp1': 0.37798, 'landing': 0.2184, 'exit': 1.2}
+worst self clearance at 120.0 degrees. Copper peak-to-peak (%) centered, eccentric [0.21818182 0.58181818]
+4 samples 181 bad 0.0 min [-6.0000000e+01  3.2261310e+01  3.2260379e+01  5.0200000e-04
+  0.0000000e+00  3.2981030e+00  7.4500000e+00  2.8337580e+01
+  1.0000000e+00] max [1.2000000e+02 3.2261310e+01 3.2260808e+01 9.3200000e-04 0.0000000e+00
+ 4.8534000e+00 1.2476548e+01 2.8337580e+01 1.0000000e+00]
+curvature range 0.36363636363636365 reverse 0 guides {'floor': 0.165, 'roof': 0.165, 'edges': 0.23, 'drum': 0.17961, 'flange-1': 0.15, 'flange1': 0.15, 'hub': 1.86961, 'tab0': 0.25123, 'clamp0': 0.25123, 'tab1': 0.37798, 'clamp1': 0.37798, 'landing': 0.2184, 'exit': 1.2}
+worst self clearance at 73.0 degrees. Copper peak-to-peak (%) centered, eccentric [0.21818182 0.58181818]
+5 samples 151 bad 0.0 min [-6.0000000e+01  3.0585794e+01  3.0585039e+01  5.0200000e-04
+  0.0000000e+00  4.8258970e+00  7.4500000e+00  2.6662063e+01
+  1.0000000e+00] max [9.0000000e+01 3.0585794e+01 3.0585292e+01 7.5600000e-04 0.0000000e+00
+ 4.8534000e+00 1.1638790e+01 2.6662063e+01 1.0000000e+00]
+curvature range 0.36363636363636365 reverse 0 guides {'floor': 0.165, 'roof': 0.165, 'edges': 0.23, 'drum': 0.17972, 'flange-1': 0.15, 'flange1': 0.15, 'hub': 1.86972, 'tab0': 0.25123, 'clamp0': 0.25123, 'tab1': 0.37798, 'clamp1': 0.37798, 'landing': 0.2184, 'exit': 1.2}

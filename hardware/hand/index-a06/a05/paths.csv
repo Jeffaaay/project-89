@@ -1,0 +1,34 @@
+test,mode,moved,context,offsets,bbox_events,fitting_contacts,failures,pairs
+L1_barrel0,entry,1,37,72,614,0,0,[]
+L1_barrel0,reverse,1,37,8,94,0,6,"[('L1_barrel0', 'L1_stator', 0.125), ('L1_barrel0', 'L1_palmPCB', 0.125), ('L1_barrel0', 'L1_nose', 0.125), ('L1_barrel0', 'L1_backPilot', 0.125), ('L1_barrel0', 'L1_statorBond', 0.125), ('L1_barrel0', 'L1_barrel1', 0.125)]"
+L1_barrel1,entry,1,37,72,422,0,0,[]
+L1_barrel1,reverse,1,37,8,70,0,6,"[('L1_barrel1', 'L1_stator', 0.125), ('L1_barrel1', 'L1_palmPCB', 0.125), ('L1_barrel1', 'L1_nose', 0.125), ('L1_barrel1', 'L1_backPilot', 0.125), ('L1_barrel1', 'L1_statorBond', 0.125), ('L1_barrel1', 'L1_barrel0', 0.125)]"
+L3_barrel0,entry,1,44,72,387,0,0,[]
+L3_barrel0,reverse,1,44,8,87,0,7,"[('L3_barrel0', 'L3_stator', 0.125), ('L3_barrel0', 'L3_nose', 0.125), ('L3_barrel0', 'L3_backPilot', 0.125), ('L3_barrel0', 'L3_statorBond', 0.125), ('L3_barrel0', 'L3_barrel1', 0.125), ('L3_barrel0', 'C_card0', 0.125), ('L3_barrel0', 'C_epoxy', 0.125)]"
+L3_barrel1,entry,1,44,72,386,0,0,[]
+L3_barrel1,reverse,1,44,8,87,0,7,"[('L3_barrel1', 'L3_stator', 0.125), ('L3_barrel1', 'L3_nose', 0.125), ('L3_barrel1', 'L3_backPilot', 0.125), ('L3_barrel1', 'L3_statorBond', 0.125), ('L3_barrel1', 'L3_barrel0', 0.125), ('L3_barrel1', 'C_card0', 0.125), ('L3_barrel1', 'C_epoxy', 0.125)]"
+L3_post,entry,2,44,128,858,2,0,[]
+L3_cap,entry,1,44,32,19,1,0,[]
+L3_post_wrong,reverse,2,44,24,239,0,8,"[('L3_keyshaft', 'L3_hub', 0.125), ('L3_keyshaft', 'L3_cheek0', 2.75), ('L3_keyshaft', 'L3_seat0', 1.125), ('L3_keyshaft', 'L3_stop1', 0.125), ('L3_stop0', 'L3_jointPCB', 2.125), ('L3_stop0', 'L3_cheek0', 1.625), ('L3_stop0', 'L3_seat0', 0.125), ('L3_stop0', 'L3_jointHead', 2.375)]"
+L3_axial,entry,9,17,32,18,0,0,[]
+L3_axial_wrong,late,9,18,32,85,0,1,"[('L3_support2', 'L3_endBridge', 0.125)]"
+L4_barrel0,entry,1,44,72,387,0,0,[]
+L4_barrel0,reverse,1,44,8,87,0,7,"[('L4_barrel0', 'L4_stator', 0.125), ('L4_barrel0', 'L4_nose', 0.125), ('L4_barrel0', 'L4_backPilot', 0.125), ('L4_barrel0', 'L4_statorBond', 0.125), ('L4_barrel0', 'L4_barrel1', 0.125), ('L4_barrel0', 'C_card1', 0.125), ('L4_barrel0', 'C_epoxy', 0.125)]"
+L4_barrel1,entry,1,44,72,386,0,0,[]
+L4_barrel1,reverse,1,44,8,87,0,7,"[('L4_barrel1', 'L4_stator', 0.125), ('L4_barrel1', 'L4_nose', 0.125), ('L4_barrel1', 'L4_backPilot', 0.125), ('L4_barrel1', 'L4_statorBond', 0.125), ('L4_barrel1', 'L4_barrel0', 0.125), ('L4_barrel1', 'C_card1', 0.125), ('L4_barrel1', 'C_epoxy', 0.125)]"
+L4_post,entry,2,44,128,858,2,0,[]
+L4_cap,entry,1,44,32,19,1,0,[]
+L4_post_wrong,reverse,2,44,24,239,0,8,"[('L4_keyshaft', 'L4_hub', 0.125), ('L4_keyshaft', 'L4_cheek0', 2.75), ('L4_keyshaft', 'L4_seat0', 1.125), ('L4_keyshaft', 'L4_stop1', 0.125), ('L4_stop0', 'L4_jointPCB', 2.125), ('L4_stop0', 'L4_cheek0', 1.625), ('L4_stop0', 'L4_seat0', 0.125), ('L4_stop0', 'L4_jointHead', 2.375)]"
+L4_axial,entry,9,17,32,18,0,0,[]
+L4_axial_wrong,late,9,18,32,85,0,1,"[('L4_support2', 'L4_endBridge', 0.125)]"
+L5_barrel0,entry,1,41,72,288,0,0,[]
+L5_barrel0,reverse,1,41,8,73,0,8,"[('L5_barrel0', 'L5_stator', 0.125), ('L5_barrel0', 'L5_tailSensor', 0.75), ('L5_barrel0', 'L5_board', 0.125), ('L5_barrel0', 'L5_nose', 0.125), ('L5_barrel0', 'L5_backPilot', 0.125), ('L5_barrel0', 'L5_statorBond', 0.125), ('L5_barrel0', 'L5_barrel1', 0.125), ('L5_barrel0', 'L5_magNew', 0.625)]"
+L5_barrel1,entry,1,41,72,287,0,0,[]
+L5_barrel1,reverse,1,41,8,73,0,8,"[('L5_barrel1', 'L5_stator', 0.125), ('L5_barrel1', 'L5_tailSensor', 0.75), ('L5_barrel1', 'L5_board', 0.125), ('L5_barrel1', 'L5_nose', 0.125), ('L5_barrel1', 'L5_backPilot', 0.125), ('L5_barrel1', 'L5_statorBond', 0.125), ('L5_barrel1', 'L5_barrel0', 0.125), ('L5_barrel1', 'L5_magNew', 0.625)]"
+L5_post,entry,2,41,128,858,2,0,[]
+L5_cap,entry,1,41,32,19,1,0,[]
+L5_post_wrong,reverse,2,41,24,239,0,8,"[('L5_keyshaft', 'L5_hub', 0.125), ('L5_keyshaft', 'L5_cheek0', 2.75), ('L5_keyshaft', 'L5_seat0', 1.125), ('L5_keyshaft', 'L5_stop1', 0.125), ('L5_stop0', 'L5_jointPCB', 2.125), ('L5_stop0', 'L5_cheek0', 1.625), ('L5_stop0', 'L5_seat0', 0.125), ('L5_stop0', 'L5_jointHead', 2.375)]"
+L5_axial,entry,9,16,32,18,0,0,[]
+L5_axial_wrong,late,9,17,32,85,0,1,"[('L5_support2', 'L5_endBridge', 0.125)]"
+L4_board,entry,4,38,40,0,0,0,[]
+L3_board,entry,4,38,40,0,0,0,[]

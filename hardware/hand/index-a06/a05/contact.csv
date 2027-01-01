@@ -1,0 +1,124 @@
+part,support,connection,mesh_gap_mm,contact_0p1um
+L1_statorBond,L1_stator,radial bond,0.0,1
+L1_statorBond,L1_barrel0,radial bond,0.0,1
+L1_statorBond,L1_barrel1,radial bond,0.0,1
+L1_nose,L1_barrel0,shoulder,0.0,1
+L1_nose,L1_barrel1,shoulder,0.0,1
+L1_backPilot,L1_barrel0,shoulder,0.0,1
+L1_backPilot,L1_barrel1,shoulder,0.0,1
+L1_frontBearing,L1_nose,bore+shoulder,0.0,1
+L1_rearBearing,L1_backPilot,bore+shoulder,0.0,1
+L1_thrustBridge,L1_nose,landing,0.0,1
+L1_support1,L1_thrustBridge,retaining fit,0.0,1
+L1_support2,L1_endBridge,retaining fit,0.0,1
+L1_wormBack,L1_spur,integral or welded,0.0,1
+L1_wormBack,L1_collar1,swage,0.0,1
+L1_wormBack,L1_collar2,integral,0.0,1
+L1_wheel,L1_hub,integral,0.0,1
+L1_hub,L1_output,hub joint,0.0,1
+L1_endBridge,L1_palmStrut,landing,0.0,1
+L1_palmStrut,L1_thrustBridge,landing,0.0,1
+L3_statorBond,L3_stator,radial bond,0.0,1
+L3_statorBond,L3_barrel0,radial bond,0.0,1
+L3_statorBond,L3_barrel1,radial bond,0.0,1
+L3_nose,L3_barrel0,shoulder,0.0,1
+L3_nose,L3_barrel1,shoulder,0.0,1
+L3_backPilot,L3_barrel0,shoulder,0.0,1
+L3_backPilot,L3_barrel1,shoulder,0.0,1
+L3_frontBearing,L3_nose,bore+shoulder,0.0,1
+L3_rearBearing,L3_backPilot,bore+shoulder,0.0,1
+L3_thrustBridge,L3_nose,landing,0.0,1
+L3_support1,L3_thrustBridge,retaining fit,0.0,1
+L3_support2,L3_endBridge,retaining fit,0.0,1
+L3_wormBack,L3_spur,integral or welded,0.0,1
+L3_wormBack,L3_collar1,swage,0.0,1
+L3_wormBack,L3_collar2,integral,0.0,1
+L3_wheel,L3_hub,integral,0.0,1
+L3_hub,L3_keyshaft,hub joint,0.0,1
+L3_cheek0,L3_thrustBridge,landing,0.0,1
+L3_cheek0,L3_endBridge,landing,0.0,1
+L3_seat0,L3_cheek0,retaining fit,0.0,1
+L3_keyshaft,L3_stop0,collar,0.0,1
+L3_cheek1,L3_thrustBridge,landing,0.0,1
+L3_cheek1,L3_endBridge,landing,0.0,1
+L3_seat1,L3_cheek1,retaining fit,0.0,1
+L3_keyshaft,L3_stop1,collar,0.0,1
+L3_magGlue,L3_magNew,bond,0.0,1
+L3_magGlue,L3_shaftNew,bond,0.0,1
+L3_jointPCB,L3_cheek0,backer,0.0,1
+L3_jointHead,L3_jointPCB,chip,0.0,1
+L4_statorBond,L4_stator,radial bond,0.0,1
+L4_statorBond,L4_barrel0,radial bond,0.0,1
+L4_statorBond,L4_barrel1,radial bond,0.0,1
+L4_nose,L4_barrel0,shoulder,0.0,1
+L4_nose,L4_barrel1,shoulder,0.0,1
+L4_backPilot,L4_barrel0,shoulder,0.0,1
+L4_backPilot,L4_barrel1,shoulder,0.0,1
+L4_frontBearing,L4_nose,bore+shoulder,0.0,1
+L4_rearBearing,L4_backPilot,bore+shoulder,0.0,1
+L4_thrustBridge,L4_nose,landing,0.0,1
+L4_support1,L4_thrustBridge,retaining fit,0.0,1
+L4_support2,L4_endBridge,retaining fit,0.0,1
+L4_wormBack,L4_spur,integral or welded,0.0,1
+L4_wormBack,L4_collar1,swage,0.0,1
+L4_wormBack,L4_collar2,integral,0.0,1
+L4_wheel,L4_hub,integral,0.0,1
+L4_hub,L4_keyshaft,hub joint,0.0,1
+L4_cheek0,L4_thrustBridge,landing,0.0,1
+L4_cheek0,L4_endBridge,landing,0.0,1
+L4_seat0,L4_cheek0,retaining fit,0.0,1
+L4_keyshaft,L4_stop0,collar,0.0,1
+L4_cheek1,L4_thrustBridge,landing,0.0,1
+L4_cheek1,L4_endBridge,landing,0.0,1
+L4_seat1,L4_cheek1,retaining fit,0.0,1
+L4_keyshaft,L4_stop1,collar,0.0,1
+L4_magGlue,L4_magNew,bond,0.0,1
+L4_magGlue,L4_shaftNew,bond,0.0,1
+L4_jointPCB,L4_cheek0,backer,0.0,1
+L4_jointHead,L4_jointPCB,chip,0.0,1
+L5_statorBond,L5_stator,radial bond,0.0,1
+L5_statorBond,L5_barrel0,radial bond,0.0,1
+L5_statorBond,L5_barrel1,radial bond,0.0,1
+L5_nose,L5_barrel0,shoulder,0.0,1
+L5_nose,L5_barrel1,shoulder,0.0,1
+L5_backPilot,L5_barrel0,shoulder,0.0,1
+L5_backPilot,L5_barrel1,shoulder,0.0,1
+L5_frontBearing,L5_nose,bore+shoulder,0.0,1
+L5_rearBearing,L5_backPilot,bore+shoulder,0.0,1
+L5_thrustBridge,L5_nose,landing,0.0,1
+L5_support1,L5_thrustBridge,retaining fit,0.0,1
+L5_support2,L5_endBridge,retaining fit,0.0,1
+L5_wormBack,L5_spur,integral or welded,0.0,1
+L5_wormBack,L5_collar1,swage,0.0,1
+L5_wormBack,L5_collar2,integral,0.0,1
+L5_wheel,L5_hub,integral,0.0,1
+L5_hub,L5_keyshaft,hub joint,0.0,1
+L5_cheek0,L5_thrustBridge,landing,0.0,1
+L5_cheek0,L5_endBridge,landing,0.0,1
+L5_seat0,L5_cheek0,retaining fit,0.0,1
+L5_keyshaft,L5_stop0,collar,0.0,1
+L5_cheek1,L5_thrustBridge,landing,0.0,1
+L5_cheek1,L5_endBridge,landing,0.0,1
+L5_seat1,L5_cheek1,retaining fit,0.0,1
+L5_keyshaft,L5_stop1,collar,0.0,1
+L5_magGlue,L5_magNew,bond,0.0,1
+L5_magGlue,L5_shaftNew,bond,0.0,1
+L5_jointPCB,L5_cheek0,backer,0.0,1
+L5_jointHead,L5_jointPCB,chip,0.0,1
+L3_barrel0,C_card0,lip,0.0,1
+L3_barrel1,C_card0,lip,0.0,1
+L4_barrel0,C_card1,lip,0.0,1
+L4_barrel1,C_card1,lip,0.0,1
+L1_barrel0,L1_palmPCB,lip,0.0,1
+L1_barrel1,L1_palmPCB,lip,0.0,1
+L5_barrel0,L5_board,lip,0.0,1
+L5_barrel1,L5_board,lip,0.0,1
+C_card0,C_epoxy,joint,0.0,1
+C_card1,C_epoxy,joint,0.0,1
+L2_keyshaft,ARM2_elbow,joint,0.0,1
+L3_keyshaft,ARM2_elbow,joint,0.0,1
+L4_keyshaft,ARM4_drive,joint,0.0,1
+L5_keyshaft,ARM5_drive,joint,0.0,1
+ARM4_drive,L5_barrel0,joint,0.0,1
+MCP_rail,MCP_bushing,joint,0.0,1
+MCP_rail,L1_palmStrut,joint,0.0,1
