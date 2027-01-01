@@ -2,7 +2,11 @@
 
 **目标**　对标 [WUJI Hand 2.3 Beta 非触觉版](https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/about.md) 的公开硬件性能。每手五指，每指四个独立旋转轴，合计 20 轴，腕部另计。按厂商规格与独立台架数据建立关节模型，钢琴用于后续应用验收。内部传动方案由我们设计，现有公开资料不足以复原量产零件。
 
-## P2 怎么推进
+## 最新验证进展
+
+参见[单指结果与电路板评审](PCB_REVIEW.md)。已使用公开的 2.3 左手模型复核动作。整手设计目标更新为 [855 g，含腕部线束、转接线及其他附件](https://docs.wuji.tech/zh/wuji-hand2/v2.3/specs)。下文 830 g 为早期不同附件口径，保留作历史记录。两套中节 CAD 尚未与完整测角和驱动线路合装。
+
+## P2 初期计划与历史口径
 
 1. **对标参数已整理。** [20 轴参数表](wuji-targets.csv)分列 2.3 机械行程、12 V 空载速度、MIT_V2 基础控制配置、2.2 MJCF 与旧 SuperDex Beta 1 模型限幅。表中的角度为机械行程，装上软体后可达范围可能缩小。实测栏留空表示尚未测量。整手本体约 180 × 80 × 40 mm，含软体、转接座和法兰约 830 g，外接转接线另计。整手空载开合 4 Hz，每轴控制 1 kHz。指尖峰值力 ≥12 N、关节回差 <1° 为 [Hand 2 系列指标](https://www.wuji.tech/zh/hand2)。
 2. **当前先做食指。** 参考 [公开的 2.2 STEP](https://github.com/wuji-technology/wuji-description/tree/main/hand2/hand2_2/body/step)，按比例画指根屈伸、侧摆、中节和末节四轴剖面。标出电机、传动、编码器、轴承、板卡、线束、散热和装配空间。交付候选驱动器对照、质量预算、干涉检查和台架测法，区分公开尺寸和自主设计。截至 2026-12-17，2.3 的[专属模型及 STEP 尚未公开](https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/resources.md)。
