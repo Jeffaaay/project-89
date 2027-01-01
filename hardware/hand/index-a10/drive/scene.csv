@@ -1,0 +1,2 @@
+load_N,bias_deg,T_C,eta,delay_ms,dt_us,tau_us,lead_ms,n,pass,min_depth_mm,max_depth_mm,max_return_mm,min_bottom_ms,peak_N,other_N,W,n_press_fail,n_return_fail,float_excess_um,Ipk_A,peak_step_deg,pre_mm,noncontiguous
+0.8,-0.16,60,0.65,1,2.5,60,4,5,5,9.95352026,9.96846005,0.07136122,11.2125,5.68954678,0.0,0.63031691,0.0,0.0,1.47008971,0.25,49.45487835,0.03614068,0.0

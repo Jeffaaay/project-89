@@ -1,0 +1,15 @@
+{
+  "meshes": 399,
+  "frames": 1588,
+  "coils": 3,
+  "pcb_images": 18,
+  "reference_max_mm": 4.254982504273245e-06,
+  "installed_max_mm": 3.820501571912629e-06,
+  "key_max_mm": 9.083057843639608e-07,
+  "encoder_max_rad": 5.9585939071737926e-08,
+  "feed_count": 141,
+  "position_checks": 11852,
+  "worst_offset_mm": 5.960464483090178e-09,
+  "checked_worm_states": 892,
+  "max_worm_error_mm_or_rad": 5.298376969505893e-06
+}

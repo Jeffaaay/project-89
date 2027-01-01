@@ -1,0 +1,2 @@
+case,hz,F_N,bias_deg,temp,eff,gap_label,lat,cycles,passes,first_ok,min_mm,max_mm,return_mm,bottom_ms,peak_N,max_other_N,pre_mm,pre_N,min_x_mm,skin_mm,Wmean,Eprep_J,mlo,mhi,plo,phi,dlo,dhi,pk1_A,pk3_A,pk4_A,pk5_A,maxstep_deg,fail_press,fail_ret,ticks,fault
+phase,8,0.8,-0.16,60,0.65,CAD96,1,5,5,1,9.997345,10.005571,0.055108,12.115,4.385106,0.0,0.036346,1.25622,48.097895,0.111749,0.626389,0.052145,-42.721061,0.746562,-1.17382,111.101987,-30.282985,0.00075,0.25,0.002102,0.25,0.25,49.511436,0.0,0.0,925,0
