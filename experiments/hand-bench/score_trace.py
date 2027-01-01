@@ -1,4 +1,4 @@
-"""Check repeated notes or a pitch sequence from an offline piano trace."""
+"""Check repeated notes, a pitch sequence or one chord from an offline piano trace."""
 
 import argparse
 import json
@@ -39,8 +39,8 @@ def _clipping_metrics(flags, samples, step_us):
     }}
 
 
-def score_sequence(strokes, expected, *, first_key, step_us, torque_clipped=None):
-    """Check pitch order and releases without assuming a target tempo."""
+def _window(strokes, expected, first_key, step_us, torque_clipped):
+    """Validate a contiguous keyboard window and timestamp its events in microseconds."""
     strokes = np.asarray(strokes)
     if strokes.ndim != 2 or not strokes.size:
         raise ValueError("strokes must be a nonempty samples-by-keys matrix")
@@ -59,12 +59,35 @@ def score_sequence(strokes, expected, *, first_key, step_us, torque_clipped=None
     step_us = int(step_us)
     events = [[on * step_us, midi, None if off is None else off * step_us]
               for on, midi, off in _events(strokes, first_key)]
-    pitches = [midi for _, midi, _ in events]
     held = sum(off is None for _, _, off in events)
+    return expected.tolist(), events, held, _clipping_metrics(torque_clipped, len(strokes), step_us)
+
+
+def score_sequence(strokes, expected, *, first_key, step_us, torque_clipped=None):
+    """Check pitch order and releases without assuming a target tempo."""
+    expected, events, held, clipping = _window(strokes, expected, first_key, step_us, torque_clipped)
+    pitches = [midi for _, midi, _ in events]
     distinct = all(a[0] < b[0] for a, b in zip(events, events[1:]))
     return dict(events_us=events, held=held,
-                sequence_ok=distinct and not held and pitches == expected.tolist(),
-                **_clipping_metrics(torque_clipped, len(strokes), step_us))
+                sequence_ok=distinct and not held and pitches == expected, **clipping)
+
+
+def score_chord(strokes, expected, *, first_key, step_us, torque_clipped=None):
+    """Check pitches, releases and onset spread for one isolated chord."""
+    expected, events, held, clipping = _window(strokes, expected, first_key, step_us, torque_clipped)
+    keys = set(expected)
+    if len(keys) < 2 or len(keys) != len(expected):
+        raise ValueError("a chord requires at least two pitches with no duplicates")
+    matched = len(keys.intersection(midi for _, midi, _ in events))
+    missing = len(keys) - matched
+    extra = len(events) - matched
+    # A missing or retriggered target leaves no unique set of onsets to measure.
+    onsets = [on for on, midi, _ in events if midi in keys]
+    spread = onsets[-1] - onsets[0] if not missing and len(onsets) == matched else None
+    return dict(events_us=events, held=held, missing=missing, extra=extra,
+                onset_spread_us=spread,
+                chord_ok=spread is not None and spread <= 20_000 and not extra and not held,
+                **clipping)
 
 
 def score(stroke, key, targets, tip_contact, unexpected_count=None, *, torque_clipped=None):
@@ -139,21 +162,25 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--key", type=int, help="target MIDI pitch at 1 kHz")
     mode.add_argument("--sequence", type=int, nargs="+", help="ordered target MIDI pitches")
+    mode.add_argument("--chord", type=int, nargs="+", help="distinct MIDI pitches in one chord")
     parser.add_argument("--first-key", type=int, help="MIDI pitch of the first strokes column")
     parser.add_argument("--step-us", type=int, help="sampling period in microseconds")
     parser.add_argument("--unexpected-count", type=int, help="independently recorded other contacts")
     args = parser.parse_args(argv)
     try:
-        if args.sequence is not None:
+        if args.key is None:
+            if args.chord is not None:
+                scorer, pitches, option = score_chord, args.chord, "--chord"
+            else:
+                scorer, pitches, option = score_sequence, args.sequence, "--sequence"
             if args.first_key is None or args.step_us is None or args.unexpected_count is not None:
-                parser.error("--sequence requires --first-key and --step-us and excludes --unexpected-count")
+                parser.error(f"{option} requires --first-key and --step-us and excludes --unexpected-count")
             with _open_trace(args.trace) as trace:
-                result = score_sequence(trace["strokes"], args.sequence,
-                                        first_key=args.first_key, step_us=args.step_us,
-                                        torque_clipped=trace.get("torque_clipped"))
+                result = scorer(trace["strokes"], pitches, first_key=args.first_key,
+                                step_us=args.step_us, torque_clipped=trace.get("torque_clipped"))
         else:
             if args.first_key is not None or args.step_us is not None:
-                parser.error("--first-key and --step-us require --sequence")
+                parser.error("--first-key and --step-us require --sequence or --chord")
             result = score_trace(args.trace, args.key, args.unexpected_count)
     except (EOFError, BadZipFile, zlib.error) as error:
         parser.error(f"empty or damaged NPZ archive: {error}")

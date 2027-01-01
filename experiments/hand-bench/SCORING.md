@@ -1,12 +1,12 @@
 # 琴键轨迹复核
 
-用 `--key` 复核 1 kHz 单键连击的时序和接触，用 `--sequence` 核对连续一段键盘上的按键顺序和释放。两种模式都只需 Python 和 NumPy。在仓库根目录运行测试。
+用 `--key` 复核 1 kHz 单键连击的时序和接触，用 `--sequence` 核对跨键顺序和释放，用 `--chord` 测量一个和弦的起音时间差。三种模式都只需 Python 和 NumPy。在仓库根目录运行测试。
 
 ```sh
 python -m unittest discover -s experiments/hand-bench -p "test_*.py" -v
 ```
 
-两种模式都需要包含命名数组的 NPZ 文件。可用 `np.savez` 或 `np.savez_compressed` 保存。单个 `np.save` 生成的 NPY 数组即使改名为 `.npz` 也无法使用。遇到空文件、压缩包截断或误传 NPY 时，命令行会将错误写到标准错误流，以状态码 2 退出，不输出评分 JSON。
+输入需要包含命名数组的 NPZ 文件。可用 `np.savez` 或 `np.savez_compressed` 保存。单个 `np.save` 生成的 NPY 数组即使改名为 `.npz` 也无法使用。遇到空文件、压缩包截断或误传 NPY 时，命令行会将错误写到标准错误流，以状态码 2 退出，不输出评分 JSON。
 
 ## 按相同工况比较两种方法
 
@@ -96,9 +96,31 @@ python experiments/hand-bench/score_trace.py sequence.npz --first-key 58 --step-
 
 只有记录区间内所有触发的键号与目标顺序完全一致、起音时刻互不相同且所有键最终释放时，`sequence_ok` 才为真。允许前一键延续到后一键起音之后。该模式无法判断记录区间之外的误触，也不评估节奏、指尖接触或演奏力度。
 
+## 测量一个和弦的起音时间差
+
+截取一次合按的完整记录，保留按下前和释放后的采样。和弦模式沿用序列模式的 `strokes`、键号范围和采样周期。目标至少包含两个互不重复的键，顺序任意，允许同时起音。下面用合成轨迹演示如何检查 MIDI 60、64、67 构成的和弦。
+
+```python
+import numpy as np
+
+strokes = np.zeros((30, 8))
+strokes[1:25, 0] = 1
+strokes[9:26, 4] = 1
+strokes[21:27, 7] = 1
+np.savez("chord.npz", strokes=strokes)
+```
+
+```sh
+python experiments/hand-bench/score_trace.py chord.npz --first-key 60 --step-us 1000 --chord 60 64 67
+```
+
+第 0 行是第 1 毫秒末，此例实际起音为 2、10、22 ms。`onset_spread_us` 为最晚减最早起音，即 20,000 微秒，正好满足[同拍上限](../../BASELINES.md)。将第三键的起始行改为 22，时间差增至 21,000 微秒，`chord_ok` 变为 `false`。
+
+每个目标须恰好触发一次，记录中没有额外触发或悬键，且时间差不超过上限，`chord_ok` 才为真。`missing` 统计漏掉的目标，`extra` 统计非目标触发和目标重触。漏音或目标重触时，时间差记为 `null`。此项只检查记录范围内的音符和相对起音时间，不检查按住的时段是否重叠、对谱误差、指尖接触或实际发声。
+
 ## 单独核对限扭时长
 
-即使所有音符都命中，关节也可能长时间受限。两种模式都可以在 NPZ 中加入 `torque_clipped`，或向 `score`、`score_sequence` 传入同名关键字参数。它是与键程逐行同步的 T × A 布尔矩阵，每列代表一个记录轴，至少一列。某轴在该采样周期内发生限扭时填 `True`。单键模式每行 1 ms，序列模式每行使用 `--step-us` 指定的时长。
+即使所有音符都命中，关节也可能长时间受限。三种模式都可以在 NPZ 中加入 `torque_clipped`，或向 `score`、`score_sequence`、`score_chord` 传入同名关键字参数。它是与键程逐行同步的 T × A 布尔矩阵，每列代表一个记录轴，至少一列。某轴在该采样周期内发生限扭时填 `True`。单键模式每行 1 ms，序列和和弦模式每行使用 `--step-us` 指定的时长。
 
 在上面的跨键示例中，用以下代码替换保存文件的一行，然后运行同一条评分命令。
 

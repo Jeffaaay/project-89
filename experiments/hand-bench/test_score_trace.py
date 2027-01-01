@@ -7,7 +7,7 @@ import unittest
 
 import numpy as np
 
-from score_trace import main, score, score_sequence, score_trace
+from score_trace import main, score, score_chord, score_sequence, score_trace
 
 
 def grade(signal, targets, **kwargs):
@@ -17,7 +17,8 @@ def grade(signal, targets, **kwargs):
 
 
 class TraceInput(unittest.TestCase):
-    modes = (["--key", "60"], ["--sequence", "60", "--first-key", "60", "--step-us", "500"])
+    modes = (["--key", "60"], ["--sequence", "60", "--first-key", "60", "--step-us", "500"],
+             ["--chord", "60", "61", "--first-key", "60", "--step-us", "500"])
 
     def test_invalid_archives_report_input_errors_without_a_score(self):
         array = io.BytesIO()
@@ -38,14 +39,15 @@ class TraceInput(unittest.TestCase):
                         self.assertEqual(out.getvalue(), "")
                         self.assertIn("NPZ", err.getvalue().splitlines()[-1])
 
-    def test_both_modes_read_compressed_traces(self):
+    def test_all_modes_read_compressed_traces(self):
         stroke = np.zeros((2, 88))
         stroke[0, 60 - 21] = 1
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "trace.npz"
-            np.savez_compressed(path, stroke=stroke, targets=[[1, 2]], tip_contact=[True, False],
-                                strokes=[[1], [0]])
-            for args, field in zip(self.modes, ("notes_ok", "sequence_ok")):
+            for args, field in zip(self.modes, ("notes_ok", "sequence_ok", "chord_ok")):
+                strokes = [[1, 1], [0, 0]] if field == "chord_ok" else [[1], [0]]
+                np.savez_compressed(path, stroke=stroke, targets=[[1, 2]],
+                                    tip_contact=[True, False], strokes=strokes)
                 with self.subTest(mode=args[0]), redirect_stdout(io.StringIO()) as out:
                     main([str(path), *args])
                     self.assertTrue(json.loads(out.getvalue())[field])
@@ -133,6 +135,44 @@ class SequenceScoring(unittest.TestCase):
             with self.subTest(data=data, target=target, first=first, step=step):
                 with self.assertRaises(ValueError):
                     score_sequence(data, target, first_key=first, step_us=step)
+
+
+class ChordScoring(unittest.TestCase):
+    def test_simultaneous_onsets_independent_releases_and_clipping(self):
+        depths = [[.9, 0, 1], [.2, 0, 0], [.19, 0, 0]]
+        result = score_chord(depths, [108, 106], first_key=106, step_us=500,
+                             torque_clipped=[[False], [True], [False]])
+        self.assertTrue(result["chord_ok"])
+        self.assertEqual(result["onset_spread_us"], 0)
+        self.assertEqual(result["events_us"], [[500, 106, 1500], [500, 108, 1000]])
+        self.assertEqual(result["torque_clipping"]["any_axis_us"], 500)
+
+    def test_uses_full_span_including_the_twenty_millisecond_limit(self):
+        depths = [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 0, 0]]
+        for step, passed in ((10_000, True), (10_001, False)):
+            with self.subTest(step=step):
+                result = score_chord(depths, [60, 61, 62], first_key=60, step_us=step)
+                self.assertEqual(result["onset_spread_us"], 2 * step)
+                self.assertIs(result["chord_ok"], passed)
+
+    def test_missing_retrigger_wrong_key_and_held(self):
+        for depths, missing, extra, held, spread in (
+            ([[0, 0]], 2, 0, 0, None),
+            ([[0, 1, 1], [0, 0, 0]], 1, 1, 0, None),
+            ([[1, 1], [0, 0], [1, 0], [0, 0]], 0, 1, 0, None),
+            ([[0, 0, 1], [1, 1, 0], [0, 0, 0]], 0, 1, 0, 0),
+            ([[1, 1], [0, .2]], 0, 0, 1, 0),
+        ):
+            with self.subTest(depths=depths):
+                result = score_chord(depths, [60, 61], first_key=60, step_us=500)
+                self.assertFalse(result["chord_ok"])
+                self.assertEqual((result["missing"], result["extra"], result["held"],
+                                  result["onset_spread_us"]), (missing, extra, held, spread))
+
+    def test_requires_distinct_pitches_in_the_window(self):
+        for target in ([], [60], [60, 60, 61], [60, 62]):
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                score_chord([[1, 1]], target, first_key=60, step_us=500)
 
 
 class FixedKeyScoring(unittest.TestCase):
