@@ -1,0 +1,14 @@
+stage,part,dx,dy,dz,spacing,n,obstacles,tests,hits
+pick,Vac0,0,-1,0,0.025,160,3,0,0
+pick,Vac1,0,-1,0,0.025,160,3,0,0
+arbor,Mandrel,0,1,0,0.025,200,3,345,0
+arbor,Holder,0,1,0,0.025,200,3,0,0
+place,T2_pcb,0,-1,0,0.025,210,5,263,0
+place,T2_head,0,-1,0,0.025,210,5,237,0
+place,T2_C1,0,-1,0,0.025,210,5,89,0
+place,Vac0,0,-1,0,0.025,210,5,89,0
+place,Vac1,0,-1,0,0.025,210,5,89,0
+release,Vac0,0,-1,0,0.025,200,8,89,0
+release,Vac1,0,-1,0,0.025,200,8,89,0
+remove,Mandrel,0,1,0,0.025,200,6,654,0
+remove,Holder,0,1,0,0.025,200,6,0,0

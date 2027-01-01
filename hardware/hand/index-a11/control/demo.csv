@@ -1,0 +1,3 @@
+mode,load_N,bias_deg,T_C,eta,delay_ms,dt_us,tau_us,lead_ms,n,pass,min_depth_mm,max_depth_mm,max_return_mm,min_bottom_ms,peak_N,other_N,W,n_press_fail,n_return_fail,float_excess_um,Ipk_A,peak_step_deg,pre_mm,noncontiguous,ctrl_fault,valid_ticks,max_iter,max_constraint_rad
+C11,0.8,-0.16,60,0.65,1,2.5,60,4,5,5,10.01453433,10.01890955,0.05057325,10.89,2.57895597,0.0,0.61867351,0.0,0.0,0.0,0.25,49.63398384,0.03848783,0.0,0,925,10,3.4867941867133823e-16
+ideal,0.8,-0.16,60,0.65,1,2.5,60,4,5,5,10.00466211,10.01281351,0.03369394,11.2725,2.7852016,0.0,0.61321716,0.0,0.0,0.0,0.25,50.01534899,0.03889282,0.0,0,925,9,9.768574837920596e-14

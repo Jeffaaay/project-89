@@ -1,0 +1,18 @@
+{
+  "pieces": 373,
+  "changed": 147,
+  "tip10": 8,
+  "pairs": 69378,
+  "fcl_pairs": 5232,
+  "joins": 303,
+  "pads": 80,
+  "min_pad_mm2": 0.007199999999999985,
+  "nets": 23,
+  "nearest_mm": [
+    0.011992882740155456,
+    "B0_palm_3V3",
+    "B0_palm_pad_W3"
+  ],
+  "wrong": [],
+  "raw_mm3_change": -0.00474367949999996
+}

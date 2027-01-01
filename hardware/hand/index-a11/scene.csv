@@ -1,0 +1,2 @@
+trace,t_mm,side_mm,state,dz_mm,dy_mm,pitch_deg,roll_deg,E_MPa,nu,samples,area_mm2,min_gap_mm,max_gap_mm,peak_N,lag_mm,lag_row,total_disp_mm,pitch_from_load_deg,tilt_total_deg,tension_MPa,compression_MPa,shear_MPa,max_normal_strain,max_shear_strain,equilibrium_residual
+scene,0.16,0.14,all,0.0,0.0,0.0,0.0,1000.0,0.35,193243,14.824000000000009,0.14,0.16,2.578955967692472,0.003633100065937395,361487,0.005267903778930579,0.00805541508374717,0.018580104446867297,4.459120920208205,4.459120920208205,1.4579559690266173,0.004459120920208205,0.003936481116371867,3.552713678800501e-15
