@@ -1,0 +1,36 @@
+stage,scope,label,moving,fixed,samples,pairs,contacts,failed
+94,lines,mount flex to PCB,7,3,47,140,0,0
+95,lines,joint sensor onto ledge,7,5,44,454,0,0
+150,lines,mount flex to PCB,7,3,47,140,4,0
+151,lines,joint sensor onto ledge,7,5,44,454,0,0
+153,lines,close cheek,7,75,47,757,0,0
+155,vs_lines,close cheek,2,7,34,0,0,0
+197,lines,mount flex to PCB,7,3,47,140,4,0
+198,lines,joint sensor onto ledge,7,5,44,532,0,0
+200,lines,close cheek,7,36,62,1531,7,0
+202,vs_lines,close cheek,2,7,34,0,0,0
+203,lines,close cheek,7,94,47,757,0,0
+203,vs_lines,close cheek,10,7,47,0,0,0
+204,vs_lines,close cheek,2,14,34,0,0,0
+210,vs_lines,distal post,3,7,149,620,0,0
+211,vs_lines,distal retaining ring,1,7,32,0,0,0
+212,vs_lines,join driving arm to barrel,3,7,164,42,0,0
+213,lines,middle post with distal drive,7,113,149,0,0,0
+213,vs_lines,middle post with distal drive,55,14,149,620,0,0
+214,vs_lines,middle retaining ring,1,21,32,0,0,0
+222,vs_lines,fixed base route,1,21,22,0,0,0
+223,vs_lines,fixed base route,1,21,34,0,0,0
+241,lines,distal preform,11,178,332,29356,0,0
+241,vs_lines,distal preform,10,21,332,0,0,0
+241.5,lines,close M5 pad and arm from jig offset,7,140,31,217,0,0
+241.5,vs_lines,close M5 pad and arm from jig offset,52,25,31,0,0,0
+242,vs_lines,distal retainer,1,32,17,14,0,0
+247,lines,proximal preform,20,60,149,77053,0,0
+248,lines,finger to proximal preform,32,101,159,3859,0,0
+248,vs_lines,finger to proximal preform,168,20,159,66688,0,0
+249,vs_lines,integral sleeve and elbow onto spindle,2,52,107,2356,0,0
+251,vs_lines,root sensor branch,2,52,99,3135,4,0
+252,vs_lines,lateral post through preform,2,52,172,3480,0,0
+253,vs_lines,side retaining ring,1,52,32,380,0,0
+254,vs_lines,cassette or bridge,1,52,29,437,0,0
+255,vs_lines,elbow cap,1,52,17,76,0,0

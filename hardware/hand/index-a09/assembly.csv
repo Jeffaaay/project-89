@@ -1,0 +1,140 @@
+stage,scope,label,moving,fixed,samples,pairs,contacts,failed
+3,core,front bearing into cap,1,1,19,13,1,0
+4,core,cap over journal,2,3,97,176,0,0
+5,core,front thrust ring from rear,1,5,79,71,1,0
+7,core,slide and retain rotor in jig,2,6,77,136,1,0
+8,core,rear thrust ring,1,8,39,33,1,0
+13,core,stator around rotor,5,9,92,430,0,0
+14,core,seat rear bearing,1,1,22,15,1,0
+15,core,rear pilot,2,14,39,187,0,0
+16,core,rotor magnet,1,16,7,0,0,0
+19,core,locate rotor sensor board,3,17,7,0,0,0
+22,core,close negative shell,2,20,89,831,5,0
+23,core,close positive shell,2,22,82,567,5,0
+27,core,seat thrust bushing,1,1,39,31,1,0
+28,core,bridge along worm shaft,2,4,37,60,0,0
+29,core,outer collar,1,6,24,30,1,0
+30,core,press spur,1,7,22,26,1,0
+31,core,mesh spur from face,8,24,22,29,0,0
+32,core,seat tip bushing,1,1,14,8,1,0
+33,core,capture worm tip,2,32,39,59,0,0
+38,core,crank stud,1,2,17,12,1,0
+39,core,rocker stud,1,2,17,12,1,0
+40,core,rod over crank stud,3,1,19,13,0,0
+41,core,rod over rocker stud,3,4,99,13,0,0
+42,core,install integral shafts as four-bar,7,2,102,130,1,0
+43,core,inner output ring,1,9,59,23,1,0
+48,core,MCP board on carrier,3,3,34,73,0,0
+49,core,thread sensor carrier on bare spindle,6,10,87,230,0,0
+51,core,prebond magnet to ring,2,1,7,0,0,0
+52,core,MCP ring with magnet,3,16,69,208,1,0
+53,core,radial wheel engagement,19,34,124,30,0,0
+54,core,seat output bushing,1,1,24,18,1,0
+55,core,palm strut,2,53,59,49,1,0
+56,core,outer output ring,1,55,42,3,1,0
+57,core,seat MCP bushing,1,1,19,11,1,0
+58,core,rail over bare spindle,2,56,64,77,1,0
+59,core,root outside retainer,1,58,47,38,1,0
+62,core,front bearing into cap,1,1,17,11,1,0
+63,core,cap over journal,2,3,79,141,0,0
+64,core,front thrust ring from rear,1,5,64,56,1,0
+66,core,slide and retain rotor in jig,2,6,62,104,1,0
+67,core,rear thrust ring,1,8,29,23,1,0
+69,core,stator around rotor,2,9,74,347,0,0
+70,core,seat rear bearing,1,1,22,15,1,0
+71,core,rear pilot,2,11,29,80,0,0
+73,core,rotor magnet,2,13,9,4,0,0
+77,core,seat thrust bushing,1,1,37,30,1,0
+78,core,bridge along worm shaft,2,4,37,58,0,0
+79,core,outer collar,1,6,22,28,1,0
+80,core,press spur,1,7,19,24,1,0
+81,core,mesh spur from face,8,15,19,27,0,0
+82,core,seat tip bushing,1,1,19,11,1,0
+83,core,capture worm tip,2,23,54,94,0,0
+86,core,output magnet,2,2,9,0,0,0
+87,core,radial wheel engagement,4,25,99,26,0,0
+88,core,cheek bushing,1,1,22,14,1,0
+94,core,mount flex to PCB,1,3,47,75,1,0
+95,core,joint sensor onto ledge,4,5,44,137,1,0
+97,core,cheek bushing,1,1,22,14,1,0
+100,core,front bearing into cap,1,1,17,11,1,0
+101,core,cap over journal,2,3,79,141,0,0
+102,core,front thrust ring from rear,1,5,64,56,1,0
+104,core,slide and retain rotor in jig,2,6,62,104,1,0
+105,core,rear thrust ring,1,8,29,23,1,0
+107,core,stator around rotor,2,9,74,347,0,0
+108,core,seat rear bearing,1,1,22,15,1,0
+109,core,rear pilot,2,11,29,80,0,0
+111,core,rotor magnet,2,13,9,4,0,0
+120,core,center encoder sandwich,9,29,7,0,0,0
+121,core,join opposing motor,15,38,7,0,0,0
+126,core,close lower split shell,2,53,72,550,4,0
+127,core,close upper split shell,2,55,72,591,4,0
+128,core,close negative shell,2,57,72,580,4,0
+129,core,close positive shell,2,59,72,571,4,0
+133,core,seat thrust bushing,1,1,37,30,1,0
+134,core,bridge along worm shaft,2,4,37,58,0,0
+135,core,outer collar,1,6,22,28,1,0
+136,core,press spur,1,7,19,24,1,0
+137,core,mesh spur from face,8,61,19,27,0,0
+138,core,seat tip bushing,1,1,17,11,1,0
+139,core,capture worm tip,2,69,54,94,0,0
+142,core,output magnet,2,2,7,0,0,0
+143,core,radial wheel engagement,4,71,99,26,0,0
+144,core,cheek bushing,1,1,22,14,1,0
+150,core,mount flex to PCB,1,3,47,75,1,0
+151,core,joint sensor onto ledge,4,5,44,137,1,0
+153,core,close cheek,10,75,47,233,2,0
+154,core,cheek bushing,1,1,22,14,1,0
+155,core,close cheek,2,85,34,12,1,0
+158,core,front bearing into cap,1,1,17,11,1,0
+159,core,cap over journal,2,3,79,141,0,0
+160,core,front thrust ring from rear,1,5,64,56,1,0
+162,core,slide and retain rotor in jig,2,6,62,104,1,0
+163,core,rear thrust ring,1,8,29,23,1,0
+165,core,stator around rotor,2,9,74,347,0,0
+166,core,seat rear bearing,1,1,22,15,1,0
+167,core,rear pilot,2,11,29,80,0,0
+169,core,rotor magnet,2,13,9,4,0,0
+172,core,locate rotor sensor board,3,15,7,0,0,0
+175,core,close negative shell,2,18,72,401,5,0
+176,core,close positive shell,2,20,72,400,5,0
+180,core,seat thrust bushing,1,1,37,30,1,0
+181,core,bridge along worm shaft,2,4,37,58,0,0
+182,core,outer collar,1,6,22,28,1,0
+183,core,press spur,1,7,19,24,1,0
+184,core,mesh spur from face,8,22,19,27,0,0
+185,core,seat tip bushing,1,1,17,11,1,0
+186,core,capture worm tip,2,30,54,94,0,0
+189,core,output magnet,2,2,7,0,0,0
+190,core,radial wheel engagement,4,32,99,26,0,0
+191,core,cheek bushing,1,1,22,14,1,0
+197,core,mount flex to PCB,1,3,47,75,1,0
+198,core,joint sensor onto ledge,4,5,44,137,1,0
+200,core,close cheek,10,36,62,461,3,0
+201,core,cheek bushing,1,1,22,14,1,0
+202,core,close cheek,2,46,34,12,1,0
+203,core,close cheek,10,87,47,233,2,0
+204,core,close cheek,2,97,34,12,1,0
+205,core,lateral outer collar,1,1,142,135,1,0
+207,core,outer collar,1,2,142,135,1,0
+209,core,outer collar,1,2,142,135,1,0
+210,core,distal post,3,48,149,1441,1,0
+211,core,distal retaining ring,1,51,32,25,1,0
+212,core,join driving arm to barrel,3,52,164,16,1,0
+213,core,middle post with distal drive,55,99,149,1441,1,0
+214,core,middle retaining ring,1,154,32,25,1,0
+221,core,fixed base route,1,59,52,0,0,0
+222,core,fixed base route,1,155,22,0,0,0
+223,core,fixed base route,1,156,34,0,0,0
+241,core,distal preform,10,157,332,602,2,0
+241.5,core,close M5 pad and arm from jig offset,52,115,31,124,1,0
+242,core,distal retainer,1,167,17,14,1,0
+247,core,proximal preform,21,60,149,421,1,0
+248,core,finger to proximal preform,168,81,159,89,2,0
+249,core,integral sleeve and elbow onto spindle,2,249,107,849,0,0
+251,core,root sensor branch,2,252,99,149,1,0
+252,core,lateral post through preform,2,254,172,1678,2,0
+253,core,side retaining ring,1,256,32,45,1,0
+254,core,cassette or bridge,1,257,29,0,0,0
+255,core,elbow cap,1,258,17,18,1,0

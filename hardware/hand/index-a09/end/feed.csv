@@ -1,0 +1,43 @@
+dx,id,name,role,positions,examined,touches,fail
+0.1,197,join driving arm to barrel,body,164,16,1,0
+0.1,197,join driving arm to barrel,Cu,164,42,0,0
+0.1,198,middle post with distal drive,body,149,1441,1,0
+0.1,198,middle post with distal drive,Cu,149,620,0,0
+0.1,199,middle retaining ring,body,32,25,1,0
+0.1,199,middle retaining ring,Cu,32,0,0,0
+0.1,207,fixed base route,body,22,0,0,0
+0.1,207,fixed base route,Cu,22,0,0,0
+0.1,208,fixed base route,body,34,0,0,0
+0.1,208,fixed base route,Cu,34,0,0,0
+0.1,226,distal preform,body,332,602,2,0
+0.1,226,distal preform,Cu,332,29356,0,0
+0.1,226.5,close M5 pad and arm from jig offset,body,21,84,1,0
+0.1,226.5,close M5 pad and arm from jig offset,Cu,21,147,0,0
+0.15,197,join driving arm to barrel,body,164,16,1,0
+0.15,197,join driving arm to barrel,Cu,164,42,0,0
+0.15,198,middle post with distal drive,body,149,1441,1,0
+0.15,198,middle post with distal drive,Cu,149,620,0,0
+0.15,199,middle retaining ring,body,32,25,1,0
+0.15,199,middle retaining ring,Cu,32,0,0,0
+0.15,207,fixed base route,body,22,0,0,0
+0.15,207,fixed base route,Cu,22,0,0,0
+0.15,208,fixed base route,body,34,0,0,0
+0.15,208,fixed base route,Cu,34,0,0,0
+0.15,226,distal preform,body,332,602,2,0
+0.15,226,distal preform,Cu,332,29356,0,0
+0.15,226.5,close M5 pad and arm from jig offset,body,31,124,1,0
+0.15,226.5,close M5 pad and arm from jig offset,Cu,31,217,0,0
+0.2,197,join driving arm to barrel,body,164,16,1,0
+0.2,197,join driving arm to barrel,Cu,164,42,0,0
+0.2,198,middle post with distal drive,body,149,1441,1,0
+0.2,198,middle post with distal drive,Cu,149,620,0,0
+0.2,199,middle retaining ring,body,32,25,1,0
+0.2,199,middle retaining ring,Cu,32,0,0,0
+0.2,207,fixed base route,body,22,0,0,0
+0.2,207,fixed base route,Cu,22,0,0,0
+0.2,208,fixed base route,body,34,0,0,0
+0.2,208,fixed base route,Cu,34,0,0,0
+0.2,226,distal preform,body,332,602,2,0
+0.2,226,distal preform,Cu,332,29356,0,0
+0.2,226.5,close M5 pad and arm from jig offset,body,41,164,1,0
+0.2,226.5,close M5 pad and arm from jig offset,Cu,41,287,0,0

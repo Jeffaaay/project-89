@@ -1,0 +1,9 @@
+standard,integral,label,moving,fixed,all_fields_equal
+197,212,join driving arm to barrel,3,52,1
+198,213,middle post with distal drive,55,99,1
+199,214,middle retaining ring,1,154,1
+207,222,fixed base route,1,155,1
+208,223,fixed base route,1,156,1
+226,241,distal preform,10,157,1
+226.5,241.5,close M5 pad and arm from jig offset,52,115,1
+227,242,distal retainer,1,167,1

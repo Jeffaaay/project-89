@@ -1,0 +1,15 @@
+seat,other,volume_mm3,hit
+case0_socket0,L1_stator,0.0,0
+case0_socket0,L1_statorBond,0.0,0
+case0_socket0,L1_barrel0,0.0,0
+case0_fix0,L1_stator,0.0,0
+case0_fix0,L1_statorBond,0.0,0
+case0_fix0,L1_barrel0,0.0,0
+case0_fix0,case0_socket0,0.0,0
+case0_socket1,L1_stator,0.0,0
+case0_socket1,L1_statorBond,0.0,0
+case0_socket1,L1_barrel1,0.0,0
+case0_fix1,L1_stator,0.0,0
+case0_fix1,L1_statorBond,0.0,0
+case0_fix1,L1_barrel1,0.0,0
+case0_fix1,case0_socket1,0.0,0

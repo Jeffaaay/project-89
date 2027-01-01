@@ -1,0 +1,4 @@
+lead,cleaned_wire_mm3,stock_union_balance_mm3,stator_overlap_mm3,outside_original_wire_mm3,feed_area_mm2,stator_gap_mm,fuse_is_valid,fused_lumps
+L1_lead1,0.7078858243197823,2.758930182748809e-08,0.0,0.0,0.13679999999992393,0.0,False,1
+L1_lead2,0.705048895844271,6.4288396134370984e-09,0.0,0.0,0.13679999999992395,0.0,False,1
+L1_lead3,0.7101598295607213,-3.3266250370686534e-08,0.0,0.0,0.13679999999992395,0.0,False,1

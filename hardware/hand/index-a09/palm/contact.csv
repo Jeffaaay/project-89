@@ -1,0 +1,5 @@
+seat,other,dz_mm,area_mm2
+case0_fix0,L1_barrel0,0.001,12.067999999996353
+case0_fix0,case0_socket0,-0.001,12.067999999998365
+case0_fix1,L1_barrel1,0.001,12.067999999997605
+case0_fix1,case0_socket1,-0.001,12.067999999998287

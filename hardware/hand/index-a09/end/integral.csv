@@ -1,0 +1,172 @@
+stage,label,role,poses,neighbors,fail
+3,front bearing into cap,body,19,13,0
+4,cap over journal,body,97,176,0
+5,front thrust ring from rear,body,79,71,0
+7,slide and retain rotor in jig,body,77,136,0
+8,rear thrust ring,body,39,33,0
+13,stator around rotor,body,92,430,0
+14,seat rear bearing,body,22,15,0
+15,rear pilot,body,39,187,0
+16,rotor magnet,body,7,0,0
+19,locate rotor sensor board,body,7,0,0
+22,close negative shell,body,89,831,0
+23,close positive shell,body,82,567,0
+27,seat thrust bushing,body,39,31,0
+28,bridge along worm shaft,body,37,60,0
+29,outer collar,body,24,30,0
+30,press spur,body,22,26,0
+31,mesh spur from face,body,22,29,0
+32,seat tip bushing,body,14,8,0
+33,capture worm tip,body,39,59,0
+38,crank stud,body,17,12,0
+39,rocker stud,body,17,12,0
+40,rod over crank stud,body,19,13,0
+41,rod over rocker stud,body,99,13,0
+42,install integral shafts as four-bar,body,102,130,0
+43,inner output ring,body,59,23,0
+48,MCP board on carrier,body,34,73,0
+49,thread sensor carrier on bare spindle,body,87,230,0
+51,prebond magnet to ring,body,7,0,0
+52,MCP ring with magnet,body,69,208,0
+53,radial wheel engagement,body,124,30,0
+54,seat output bushing,body,24,18,0
+55,palm strut,body,59,49,0
+56,outer output ring,body,42,3,0
+57,seat MCP bushing,body,19,11,0
+58,rail over bare spindle,body,64,77,0
+59,root outside retainer,body,47,38,0
+62,front bearing into cap,body,17,11,0
+63,cap over journal,body,79,141,0
+64,front thrust ring from rear,body,64,56,0
+66,slide and retain rotor in jig,body,62,104,0
+67,rear thrust ring,body,29,23,0
+69,stator around rotor,body,74,347,0
+70,seat rear bearing,body,22,15,0
+71,rear pilot,body,29,80,0
+73,rotor magnet,body,9,4,0
+77,seat thrust bushing,body,37,30,0
+78,bridge along worm shaft,body,37,58,0
+79,outer collar,body,22,28,0
+80,press spur,body,19,24,0
+81,mesh spur from face,body,19,27,0
+82,seat tip bushing,body,19,11,0
+83,capture worm tip,body,54,94,0
+86,output magnet,body,9,0,0
+87,radial wheel engagement,body,99,26,0
+88,cheek bushing,body,22,14,0
+94,mount flex to PCB,body,47,75,0
+94,mount flex to PCB,Cu,47,140,0
+95,joint sensor onto ledge,body,44,137,0
+95,joint sensor onto ledge,Cu,44,454,0
+97,cheek bushing,body,22,14,0
+100,front bearing into cap,body,17,11,0
+101,cap over journal,body,79,141,0
+102,front thrust ring from rear,body,64,56,0
+104,slide and retain rotor in jig,body,62,104,0
+105,rear thrust ring,body,29,23,0
+107,stator around rotor,body,74,347,0
+108,seat rear bearing,body,22,15,0
+109,rear pilot,body,29,80,0
+111,rotor magnet,body,9,4,0
+120,center encoder sandwich,body,7,0,0
+121,join opposing motor,body,7,0,0
+126,close lower split shell,body,72,550,0
+127,close upper split shell,body,72,591,0
+128,close negative shell,body,72,580,0
+129,close positive shell,body,72,571,0
+133,seat thrust bushing,body,37,30,0
+134,bridge along worm shaft,body,37,58,0
+135,outer collar,body,22,28,0
+136,press spur,body,19,24,0
+137,mesh spur from face,body,19,27,0
+138,seat tip bushing,body,17,11,0
+139,capture worm tip,body,54,94,0
+142,output magnet,body,7,0,0
+143,radial wheel engagement,body,99,26,0
+144,cheek bushing,body,22,14,0
+150,mount flex to PCB,body,47,75,0
+150,mount flex to PCB,Cu,47,140,0
+151,joint sensor onto ledge,body,44,137,0
+151,joint sensor onto ledge,Cu,44,454,0
+153,close cheek,body,47,233,0
+153,close cheek,Cu,47,757,0
+154,cheek bushing,body,22,14,0
+155,close cheek,body,34,12,0
+155,close cheek,Cu,34,0,0
+158,front bearing into cap,body,17,11,0
+159,cap over journal,body,79,141,0
+160,front thrust ring from rear,body,64,56,0
+162,slide and retain rotor in jig,body,62,104,0
+163,rear thrust ring,body,29,23,0
+165,stator around rotor,body,74,347,0
+166,seat rear bearing,body,22,15,0
+167,rear pilot,body,29,80,0
+169,rotor magnet,body,9,4,0
+172,locate rotor sensor board,body,7,0,0
+175,close negative shell,body,72,401,0
+176,close positive shell,body,72,400,0
+180,seat thrust bushing,body,37,30,0
+181,bridge along worm shaft,body,37,58,0
+182,outer collar,body,22,28,0
+183,press spur,body,19,24,0
+184,mesh spur from face,body,19,27,0
+185,seat tip bushing,body,17,11,0
+186,capture worm tip,body,54,94,0
+189,output magnet,body,7,0,0
+190,radial wheel engagement,body,99,26,0
+191,cheek bushing,body,22,14,0
+197,mount flex to PCB,body,47,75,0
+197,mount flex to PCB,Cu,47,140,0
+198,joint sensor onto ledge,body,44,137,0
+198,joint sensor onto ledge,Cu,44,532,0
+200,close cheek,body,62,461,0
+200,close cheek,Cu,62,1531,0
+201,cheek bushing,body,22,14,0
+202,close cheek,body,34,12,0
+202,close cheek,Cu,34,0,0
+203,close cheek,body,47,233,0
+203,close cheek,Cu,47,757,0
+204,close cheek,body,34,12,0
+204,close cheek,Cu,34,0,0
+205,lateral outer collar,body,142,135,0
+206,arm onto shoulder,body,12,6,0
+207,outer collar,body,142,135,0
+208,arm onto shoulder,body,12,6,0
+209,outer collar,body,142,135,0
+210,distal post,body,149,1441,0
+210,distal post,Cu,149,620,0
+211,distal retaining ring,body,32,25,0
+211,distal retaining ring,Cu,32,0,0
+212,join driving arm to barrel,body,164,16,0
+212,join driving arm to barrel,Cu,164,42,0
+213,middle post with distal drive,body,149,1441,0
+213,middle post with distal drive,Cu,149,620,0
+214,middle retaining ring,body,32,25,0
+214,middle retaining ring,Cu,32,0,0
+221,fixed base route,body,52,0,0
+222,fixed base route,body,22,0,0
+222,fixed base route,Cu,22,0,0
+223,fixed base route,body,34,0,0
+223,fixed base route,Cu,34,0,0
+241,distal preform,body,332,602,0
+241,distal preform,Cu,332,29356,0
+241.5,close M5 pad and arm from jig offset,body,31,124,0
+241.5,close M5 pad and arm from jig offset,Cu,31,217,0
+242,distal retainer,body,17,14,0
+242,distal retainer,Cu,17,14,0
+247,proximal preform,body,149,421,0
+247,proximal preform,Cu,149,77053,0
+248,finger to proximal preform,body,159,89,0
+248,finger to proximal preform,Cu,159,70547,0
+249,integral sleeve and elbow onto spindle,body,107,849,0
+249,integral sleeve and elbow onto spindle,Cu,107,2356,0
+251,root sensor branch,body,99,149,0
+251,root sensor branch,Cu,99,3135,0
+252,lateral post through preform,body,172,1678,0
+252,lateral post through preform,Cu,172,3480,0
+253,side retaining ring,body,32,45,0
+253,side retaining ring,Cu,32,380,0
+254,cassette or bridge,body,29,0,0
+254,cassette or bridge,Cu,29,437,0
+255,elbow cap,body,17,18,0
+255,elbow cap,Cu,17,76,0
