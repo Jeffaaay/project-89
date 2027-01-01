@@ -4,7 +4,7 @@
 
 ## 先看哪一版
 
-**[当前左食指 A07](index-a07/README.md)**　从[传动与内件装入](index-a07/mech/README.md)、[内部卷带](index-a07/dynamic/LOOP.md)或[读头板和供电](index-a07/electronics/README.md)查看同一根手指。A05 保留传动基线，A06 保留外置线槽超出目标轮廓的失败案例。当前还不能认定原壳全行程无碰撞，也没有实物装配或通电记录。
+**[当前左食指 A08](index-a08/README.md)**　先看[指根怎么合上](index-a08/root/README.md)、[卷带和供电](index-a08/rail/README.md)、[按键结果](index-a08/ctrl/README.md)和[仍会相撞的位置](index-a08/sweep/README.md)。A08 沿用 [A07 内件](index-a07/mech/README.md)与[板卡](index-a07/electronics/README.md)，验证十个预组壳件的装入和夹具撤出。A05 保留传动基线，A06 保留外置线槽超出目标轮廓的失败案例。尚无实物装配或通电记录。
 
 [版本沿革和复查入口](index-a06/README.md#版本与复查) · [20 轴目标](wuji-targets.csv) · [项目验收顺序](../../README.md#p2-hand-milestones)
 
@@ -17,7 +17,7 @@
 
 食指四轴按上述顺序的空载速度为 15、9.5、38、35 rad/s。[基础控制方案](https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/best-practices.md)的限幅为 0.6204、0.25095、0.25095、0.25095 N·m。这些值仅用于对比控制配置。单轴峰值、持续力矩和减速比需要独立测量。角度和编号见[关节表](https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/joint-table.md)。
 
-本轮手部研究快照为 `research/compact-hand-a07`，归档入口在 [main 的食指目录](index-a07/README.md)，手臂关节由[驱动器研究](../arm-drive/README.md)负责。以下保留 ORCA 16 路手指加 1 路腕部的旧设计和对照数据，仅用于判断收益。
+本轮手部研究快照为 `research/compact-hand-a08`，归档入口在 [main 的食指目录](index-a08/README.md)，手臂关节由[驱动器研究](../arm-drive/README.md)负责。以下保留 ORCA 16 路手指加 1 路腕部的旧设计和对照数据，仅用于判断收益。
 
 ## ORCA 对照 · 哪一层壳可以去掉
 
