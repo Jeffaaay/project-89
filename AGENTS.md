@@ -42,4 +42,5 @@ The adapter preserves sac.py and task rewards while fixing train/eval timestep m
 - Preserve OpenArm and RoboPianist attribution and licenses. The project is an integration/custom-hand/shell and experimentation effort, not authorship of their mechanisms or algorithms.
 - Keep project files few and useful. Store large datasets, media, environments and raw upstream assets outside this repository; record sources and hashes.
 - Public updates must not reproduce private email/chat links, delivery details or purchase records. Use public technical requirements and evidence summaries; do not republish private history by copying an old document wholesale.
+- For routine Project 89 updates, commit the requested changes, push the relevant branch without force and check the remote commit before reporting completion. Respect explicit local-only instructions and keep unrelated changes out of the push.
 - Follow the user's existing authorization for routine repository work; source/docs changes alone do not authorize purchases, manufacturing or motor activation.
