@@ -8,6 +8,7 @@
 
 | 想看什么 | 从这里开始 |
 |---|---|
+| 换电机后少了多少力，卷带怎样固定 | [R30 与 A11 出力对照、端夹原理和制造限制](force-and-flex/README.md) |
 | 怎么把零件装进去 | [读头夹具](index-a11/sensor/README.md) · [掌座与引线](index-a09/palm/README.md) · [指尖与夹具](index-a10/pad/README.md) · [装配路径与壳体](index-a11/LOOP.md) |
 | PCB 和排线 | [A11 卷带和电源](index-a11/flex/README.md) · [A07 电路与板卡](index-a07/electronics/README.md) · [A08 铜宽和供电](index-a08/rail/README.md) · [A09 排线夹具](index-a09/end/README.md) · [A10 端接与误差](index-a10/seat/README.md) |
 | 能不能连续弹 | [A11 控制和失效](index-a11/control/README.md) · [双编码器离线闭环](index-a10/bus/README.md) · [接触模型和实算](index-a10/LOOP.md) · [极限角干涉](index-a09/origin/independent/README.md) |
