@@ -1,0 +1,20 @@
+y_mm,poses,no_cross,radius_ge2p5,both,moving_band_outer_y,contacts
+9.17,54,54,1,1,9.92,
+8.85,54,54,1,1,9.6,
+8.55,54,0,1,0,9.3,piece3_neg=54 piece3_pos=54
+8.25,54,0,1,0,9.0,piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=54
+8.0,54,0,1,0,8.75,piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=54
+7.75,54,0,1,0,8.5,piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=54
+7.5,54,0,1,0,8.25,piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=54
+7.25,54,0,1,0,8.0,piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=54
+7.0,54,0,1,0,7.75,L4_barrel1=54 L4_nose=4 piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=20
+6.75,54,0,1,0,7.5,L4_barrel1=54 L4_nose=28 L4_statorBond=27 piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=20
+6.5,54,0,1,0,7.25,L4_barrel1=54 L4_nose=54 L4_stator=32 L4_statorBond=27 piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=20
+6.25,54,0,1,0,7.0,L4_barrel1=54 L4_nose=54 L4_stator=54 L4_statorBond=27 piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=20
+6.1,54,0,1,0,6.85,L4_barrel1=54 L4_nose=54 L4_stator=54 L4_statorBond=27 piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=20
+6.0,54,0,1,0,6.75,L4_barrel1=54 L4_nose=54 L4_stator=54 L4_statorBond=27 piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=20
+5.75,54,0,1,0,6.5,L4_barrel1=54 L4_nose=54 L4_stator=54 L4_statorBond=27 piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=20
+5.5,54,0,1,0,6.25,L4_barrel1=54 L4_nose=54 L4_stator=54 L4_statorBond=27 piece2_neg=54 piece2_pos=54 piece3_neg=54 piece3_pos=20
+5.25,54,0,1,0,6.0,L4_barrel1=54 L4_nose=54 L4_stator=54 L4_statorBond=27 piece2_neg=54 piece2_pos=54
+5.0,54,0,1,0,5.75,L4_barrel1=54 L4_endBridge=54 L4_nose=54 L4_stator=54 L4_statorBond=22
+4.8,54,0,1,0,5.55,L4_barrel1=54 L4_endBridge=54 L4_nose=54 L4_stator=54 L4_statorBond=16
